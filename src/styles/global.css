@@ -679,3 +679,4 @@ kbd {
   .xp-home { grid-template-columns: minmax(0, 1fr); }
   .xp-map-col { display: none; }
 }
+.xp-home .xp-row-dates { white-space: normal; margin-top: 0; line-height: 1.5; }

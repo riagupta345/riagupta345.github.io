@@ -107,7 +107,7 @@ export default function Home() {
                     <span className="xp-row-co">{j.company}</span>
                     <span className="xp-row-role">{j.role}</span>
                   </span>
-                  <span className="xp-row-dates">{j.dates}</span>
+                  <span className="xp-row-dates">{j.dates} · {j.location}</span>
                   <span className="xp-row-arrow" aria-hidden="true">→</span>
                 </Link>
               </Reveal>
