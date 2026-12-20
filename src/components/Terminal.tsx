@@ -61,13 +61,15 @@ const Terminal = forwardRef<TerminalHandle>(function Terminal(_, ref) {
             ["resume", "view my résumé"],
             ["cd <page>", "go to home | experience | projects | skills | about"],
             ["theme", "toggle light / dark"],
-            ["clear", "clear the screen"],
+            ["clear", "clear the screen (or ctrl+l)"],
+            ["history", "commands you've run"],
           ].map(([c, d]) => (
             <div key={c}>
               {"  "}
               <span className="t-pink">{c.padEnd(12)}</span> {d}
             </div>
           ))}
+          <div className="t-mut">  tab completes · ↑/↓ history · ctrl+c cancels · ctrl+u/w/k edit</div>
         </>
       ),
     whoami: () =>
@@ -213,6 +215,15 @@ const Terminal = forwardRef<TerminalHandle>(function Terminal(_, ref) {
     exit: () => print(<span className="t-mut">there is no escape. but you can scroll ↓</span>),
     date: () => print(<span className="t-mut">{new Date().toString()}</span>),
     echo: (...a) => print(a.join(" ")),
+    pwd: () => print("/home/ria/portfolio"),
+    history: () =>
+      print(
+        hist.current.length ? (
+          <>{hist.current.map((h, i) => <div key={i}><span className="t-mut">{String(i + 1).padStart(4)}</span>  {h}</div>)}</>
+        ) : (
+          <span className="t-mut">no history yet</span>
+        )
+      ),
   };
 
   const run = (raw: string) => {
@@ -290,6 +301,33 @@ const Terminal = forwardRef<TerminalHandle>(function Terminal(_, ref) {
   };
 
   const onKey = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    // Classic shell shortcuts (Ctrl, not Cmd, so copy/paste keep working on a Mac).
+    if (e.ctrlKey && !e.metaKey && !e.altKey) {
+      const el = e.currentTarget, k = e.key.toLowerCase();
+      const pos = el.selectionStart ?? input.length;
+      const at = (n: number) => requestAnimationFrame(() => el.setSelectionRange(n, n));
+      if (k === "c") {
+        // Leave Ctrl+C alone when text is selected, so it still copies on Windows/Linux.
+        if (window.getSelection()?.toString() || el.selectionStart !== el.selectionEnd) return;
+        e.preventDefault();
+        print(<><Prompt /> <span className="t-cmd">{input}</span><span className="t-mut">^C</span></>);
+        setInput(""); hi.current = hist.current.length; return;
+      }
+      const map: Record<string, () => void> = {
+        l: () => setLines([]),                                                  // clear screen
+        u: () => { setInput(input.slice(pos)); at(0); },                        // cut to line start
+        k: () => setInput(input.slice(0, pos)),                                 // cut to line end
+        a: () => at(0),                                                         // jump to start
+        e: () => at(input.length),                                              // jump to end
+        w: () => {                                                              // delete previous word
+          const start = input.slice(0, pos).replace(/\S+\s*$/, "").length;
+          setInput(input.slice(0, start) + input.slice(pos)); at(start);
+        },
+        p: () => onKey({ ...e, ctrlKey: false, key: "ArrowUp", preventDefault: () => {} }),   // previous command
+        n: () => onKey({ ...e, ctrlKey: false, key: "ArrowDown", preventDefault: () => {} }), // next command
+      };
+      if (map[k]) { e.preventDefault(); map[k](); return; }
+    }
     if (e.key === "Enter") {
       run(input);
       setInput("");
