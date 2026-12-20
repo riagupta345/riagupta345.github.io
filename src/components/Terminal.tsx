@@ -171,21 +171,21 @@ const Terminal = forwardRef<TerminalHandle>(function Terminal(_, ref) {
       print(
         <>
           <span className="t-vio">experience/</span> <span className="t-vio">projects/</span>{" "}
-          <span className="t-vio">about/</span> resume.pdf <span className="t-pink">not-actually-secrets.txt</span>
+          <span className="t-vio">about/</span> resume.pdf <span className="t-pink">easter-egg.txt</span>
         </>
       ),
     cat: (f) =>
-      f === "not-actually-secrets.txt"
+      f === "easter-egg.txt"
         ? print(<span className="t-acc">🥐 will optimize your p90 latency in exchange for a good croissant.</span>)
         : f === "resume.pdf"
           ? commands.resume()
-          : print(<span className="t-mut">cat: {f || ""}: no such file. try 'cat not-actually-secrets.txt'</span>),
+          : print(<span className="t-mut">cat: {f || ""}: no such file. try 'cat easter-egg.txt'</span>),
     sudo: (...a) =>
       print(
         a.join(" ").includes("hire") ? (
           <>
             <span className="t-grn">✓ permission granted.</span> Ping me:{" "}
-            <a className="t-link" href={`mailto:${profile.emails[1]}`}>{profile.emails[1]}</a>
+            <a className="t-link" href={`mailto:${profile.emails[0]}`}>{profile.emails[0]}</a>
           </>
         ) : (
           "nice try 😄 (hint: sudo hire ria)"
@@ -241,8 +241,7 @@ const Terminal = forwardRef<TerminalHandle>(function Terminal(_, ref) {
         print(
           <>
             {"\n"}
-            <span className="t-mut">Type</span> <span className="t-pink">help</span>{" "}
-            <span className="t-mut">to explore, or just scroll ↓</span>
+            <span className="t-mut">This terminal is live: type a command below, or tap one ↓</span>
           </>
         );
     })();
@@ -252,6 +251,22 @@ const Terminal = forwardRef<TerminalHandle>(function Terminal(_, ref) {
     };
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // Clicking a suggestion types the command out, then runs it.
+  const typing = useRef(false);
+  const suggest = async (c: string) => {
+    if (typing.current) return;
+    typing.current = true;
+    if (!prefersReducedMotion())
+      for (let i = 1; i <= c.length; i++) {
+        setInput(c.slice(0, i));
+        await new Promise((r) => setTimeout(r, 45));
+      }
+    setInput("");
+    run(c);
+    typing.current = false;
+    inputRef.current?.focus({ preventScroll: true });
+  };
 
   const onKey = (e: React.KeyboardEvent<HTMLInputElement>) => {
     if (e.key === "Enter") {
@@ -302,14 +317,20 @@ const Terminal = forwardRef<TerminalHandle>(function Terminal(_, ref) {
             onKeyDown={onKey}
             onFocus={() => setFocused(true)}
             onBlur={() => setFocused(false)}
+            placeholder={focused ? "" : "type a command…"}
             autoComplete="off"
             spellCheck={false}
             aria-label="Terminal input"
           />
         </div>
       </div>
-      <div className="term-hint">
-        Try typing <code>help</code>
+      <div className="term-suggest" aria-label="Suggested commands">
+        <span className="term-suggest-label">try</span>
+        {["whoami", "projects", "skills", "contact", "help"].map((c) => (
+          <button key={c} type="button" onClick={() => suggest(c)}>
+            {c}
+          </button>
+        ))}
       </div>
     </div>
   );

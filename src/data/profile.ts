@@ -18,7 +18,7 @@ export const profile: Profile = {
     "At Bloomberg I own the Reporting & Bloomberg Query Language risk-data workflows. I re-architected a reporting product onto a new platform, designed multi-tenant isolation for a shared query service, drove capacity optimizations that cut resource usage, and redesigned C++ data retrieval to cut latency by 91–99%.",
     "Earlier, on Samsung's Bixby Platform team, I worked at the intersection of cloud and ML, where models and distributed real-time services ran together under heavy load. I hold an M.S. in Computer Science (Machine Learning) from Columbia. I care about strong testing, clean migrations and mentoring engineers.",
   ],
-  emails: ["rg3387@columbia.edu", "riagupta345@gmail.com"],
+  emails: ["riagupta345@gmail.com"],
   links: {
     linkedin: "https://www.linkedin.com/in/ria-gupta",
     github: "https://github.com/riagupta345",
@@ -35,24 +35,30 @@ export const profile: Profile = {
   ],
 
   skills: {
-    "Languages & Frameworks": [
+    Languages: [
       { name: "C++", icon: "cplusplus.svg" }, { name: "Python", icon: "python.svg" }, { name: "Java", icon: "java.svg" },
-      { name: "TypeScript", icon: "typescript.svg" }, { name: "JavaScript", icon: "javascript.svg" }, { name: "React", icon: "react.svg" },
-      { name: "Node.js", icon: "nodejs.svg" }, { name: "Flask", icon: "flask.svg" }, { name: "TensorFlow", icon: "tensorflow.svg" },
-      { name: "SQL", icon: "sql.svg" }, { name: "REST APIs", icon: "rest.svg" }, { name: "BDD", icon: "bdd.svg" },
+      { name: "TypeScript", icon: "typescript.svg" }, { name: "JavaScript", icon: "javascript.svg" }, { name: "SQL", icon: "sql.svg" },
     ],
-    "Data & Streaming": [
-      { name: "Kafka", icon: "apachekafka.svg" }, { name: "Redis", icon: "redis.svg" }, { name: "Avro", icon: "avro.svg" },
-      { name: "Apache Druid", icon: "apachedruid.svg" }, { name: "PostgreSQL", icon: "postgresql.svg" }, { name: "MySQL", icon: "mysql.svg" },
-      { name: "MongoDB", icon: "mongodb.svg" }, { name: "Elasticsearch", icon: "elasticsearch.svg" }, { name: "Neo4j", icon: "neo4j.svg" },
+    "Frameworks & Practices": [
+      { name: "Node.js", icon: "nodejs.svg" }, { name: "Flask", icon: "flask.svg" },
+      { name: "TensorFlow", icon: "tensorflow.svg" }, { name: "REST APIs", icon: "rest.svg" }, { name: "BDD", icon: "bdd.svg" },
     ],
-    "Cloud & Infra": [
+    "Streaming & Real-time": [
+      { name: "Kafka", icon: "apachekafka.svg" }, { name: "Redis", icon: "redis.svg" }, { name: "Apache Druid", icon: "apachedruid.svg" },
+      { name: "Avro", icon: "avro.svg" },
+    ],
+    "Databases & Search": [
+      { name: "PostgreSQL", icon: "postgresql.svg" }, { name: "MySQL", icon: "mysql.svg" }, { name: "MongoDB", icon: "mongodb.svg" },
+      { name: "Elasticsearch", icon: "elasticsearch.svg" }, { name: "Neo4j", icon: "neo4j.svg" },
+    ],
+    "Cloud & Infrastructure": [
       { name: "AWS", icon: "amazonwebservices.svg" }, { name: "GCP", icon: "googlecloud.svg" }, { name: "Docker", icon: "docker.svg" },
       { name: "Kubernetes", icon: "kubernetes.svg" }, { name: "Helm", icon: "helm.svg" }, { name: "Linux", icon: "linux.png" },
-      { name: "Jenkins", icon: "jenkins.svg" }, { name: "CircleCI", icon: "circleci.svg" }, { name: "HAProxy" },
+      { name: "HAProxy" },
     ],
-    Observability: [
-      { name: "Prometheus", icon: "prometheus.svg" }, { name: "ELK Stack", icon: "elasticsearch.svg" }, { name: "FluentD" }, { name: "Sumo Logic" },
+    "CI/CD & Observability": [
+      { name: "Jenkins", icon: "jenkins.svg" }, { name: "CircleCI", icon: "circleci.svg" }, { name: "Prometheus", icon: "prometheus.svg" },
+      { name: "ELK Stack", icon: "elasticsearch.svg" }, { name: "FluentD" }, { name: "Sumo Logic" },
     ],
   },
 
@@ -98,6 +104,6 @@ export const profile: Profile = {
   offTheClock: [
     { title: "Food critic (unofficial)", text: "Trying new places and reviewing every bite, honestly and in detail." },
     { title: "Baker", text: "Weekend experiments in the oven, with varying degrees of success." },
-    { title: "Traveller", text: "Exploring new cities and planning detailed itineraries for friends, down to the best-value flights and hotels." },
+    { title: "Traveller", text: "Exploring new cities and planning detailed itineraries, down to the best-value flights and hotels." },
   ],
 };

@@ -51,7 +51,7 @@ export default function ExperienceTabs() {
             return (
               <button
                 key={s.id}
-                className={`career-span ${s.lane ? "lane1" : ""} ${active === s.id ? "on" : ""}`}
+                className={`career-span ${s.lane ? "lane1" : ""} ${s.to - s.from < 0.4 ? "tiny" : ""} ${active === s.id ? "on" : ""}`}
                 style={{ left: `${pct(s.from)}%`, width: `${pct(s.to) - pct(s.from)}%`, top: `${5 + s.lane * 29}px`, ["--c" as string]: j.color }}
                 onClick={() => setActive(s.id)}
                 title={`${j.short} · ${j.dates}`}

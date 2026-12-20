@@ -6,10 +6,10 @@ import Terminal, { type TerminalHandle } from "../components/Terminal";
 import { GitHubIcon, LinkedInIcon, MailIcon } from "../components/Icons";
 import Toolbox from "../components/Toolbox";
 import { Logo } from "../components/ExperienceTabs";
-import { ContactCard, Marquee, ProjectCard, Reveal, SectionHead, StatGrid } from "../components/ui";
+import ProjectBrowser from "../components/ProjectBrowser";
+import { ContactCard, Marquee, Reveal, SectionHead, StatGrid } from "../components/ui";
 import { experience } from "../data/experience";
 import { profile } from "../data/profile";
-import { projects } from "../data/projects";
 import { useTypewriter } from "../hooks/hooks";
 
 const WORDS = ["distributed systems", "streaming", "low latency", "multi-tenancy", "C++", "Kafka", "ML platforms", "clean migrations", "mentoring"];
@@ -64,7 +64,7 @@ export default function Home() {
             <motion.div className="socials" {...fadeUp(0.4)}>
               <a href={profile.links.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><GitHubIcon /></a>
               <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><LinkedInIcon /></a>
-              <a href={`mailto:${profile.emails[1]}`} aria-label="Email"><MailIcon /></a>
+              <a href={`mailto:${profile.emails[0]}`} aria-label="Email"><MailIcon /></a>
             </motion.div>
           </div>
           <motion.div
@@ -113,11 +113,7 @@ export default function Home() {
 
       <section className="section">
         <SectionHead kicker="Projects" title="Things I've built." />
-        <div className="project-grid">
-          {projects.map((p, i) => (
-            <ProjectCard key={p.slug} p={p} index={i} />
-          ))}
-        </div>
+        <ProjectBrowser />
       </section>
 
       <Marquee words={WORDS} />

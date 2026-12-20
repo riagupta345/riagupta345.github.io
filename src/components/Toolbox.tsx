@@ -2,10 +2,12 @@ import { profile } from "../data/profile";
 import { Reveal } from "./ui";
 
 const GROUP_ICONS: Record<string, string> = {
-  "Languages & Frameworks": "</>",
-  "Data & Streaming": "≋",
-  "Cloud & Infra": "☁",
-  Observability: "◉",
+  Languages: "</>",
+  "Frameworks & Practices": "{ }",
+  "Streaming & Real-time": "≋",
+  "Databases & Search": "db",
+  "Cloud & Infrastructure": "λ",
+  "CI/CD & Observability": "↻",
 };
 
 /** Skills grouped by category: one card per group, compact icon chips inside. */

@@ -221,8 +221,15 @@ kbd {
 .t-cmd { color: #fff; } .t-acc { color: #7dd3fc; } .t-pink { color: #ff6b8b; } .t-vio { color: #a89bff; }
 .t-mut { color: #8a90a2; } .t-grn { color: #34d399; }
 .t-link { color: #60a5fa; text-decoration: underline; }
-.term-hint { position: absolute; right: 14px; bottom: 8px; font-size: 0.72rem; color: #5e6475; pointer-events: none; }
-.term-hint code { color: #7dd3fc; }
+.term-input-line input::placeholder { color: #5e6475; }
+.term-suggest { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 14px; border-top: 1px solid #242835; background: #14171e; }
+.term-suggest-label { font-size: 0.72rem; color: #5e6475; margin-right: 2px; }
+.term-suggest button {
+  font: inherit; font-size: 0.76rem; color: #c9cfdd; background: #1d212b; border: 1px solid #2c3140; border-radius: 6px;
+  padding: 3px 9px; cursor: pointer; transition: border-color 0.2s, color 0.2s;
+}
+.term-suggest button::before { content: "$ "; color: #5eead4; }
+.term-suggest button:hover { color: #fff; border-color: #7dd3fc; }
 
 /* ───────────── Sections ───────────── */
 .section { max-width: var(--maxw); margin: 0 auto; padding: 100px var(--gutter) 30px; }
@@ -261,7 +268,7 @@ kbd {
   flex: none; width: 76px; height: 52px; border-radius: 12px; background: #fff;
   border: 1px solid var(--line); display: grid; place-items: center; padding: 8px;
 }
-.logo-tile img { max-width: 100%; max-height: 100%; object-fit: contain; display: block; }
+.logo-tile img { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
 .logo-tile.sm { width: 52px; height: 36px; border-radius: 9px; padding: 5px; }
 
 .career-bar { margin-bottom: 36px; }
@@ -276,7 +283,9 @@ kbd {
 .span-logo { flex: none; width: 16px; height: 16px; object-fit: contain; background: #fff; border-radius: 4px; padding: 1px; }
 .career-span.on { box-shadow: 0 0 0 2px var(--bg), 0 0 0 4px var(--c); z-index: 1; }
 .career-span span { white-space: nowrap; }
-.career-span.lane1 { overflow: visible; }
+.career-span.lane1 { min-width: max-content; padding-right: 9px; }
+.career-span.tiny { justify-content: center; padding: 0; min-width: 24px; }
+.career-span.tiny .span-logo { width: 18px; height: 18px; }
 .career-years { position: relative; height: 22px; margin-top: 6px; }
 .career-years span { position: absolute; transform: translateX(-50%); font-family: var(--mono); font-size: 0.72rem; color: var(--muted); }
 .career-years span:first-child { transform: none; }
@@ -413,7 +422,7 @@ kbd {
 .pd-nav-link .muted { font-family: var(--mono); font-size: 0.78rem; }
 
 /* ───────────── Skills ───────────── */
-.tool-groups { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; }
+.tool-groups { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
 .tool-group { background: var(--card); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; height: 100%; }
 .tool-group h3 { font-size: 1rem; margin-bottom: 14px; display: flex; align-items: center; gap: 10px; }
 .tool-group h3 .ico { font-family: var(--mono); color: var(--a3); font-size: 0.85rem; }
@@ -562,6 +571,7 @@ kbd {
 
 /* ───────────── Responsive ───────────── */
 @media (max-width: 980px) {
+  .tool-groups { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .hero-inner, .pd-head, .pd-body { grid-template-columns: minmax(0, 1fr); }
   .terminal { transform: none; }
   .about-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
