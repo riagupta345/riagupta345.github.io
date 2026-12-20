@@ -700,3 +700,4 @@ kbd {
 .xp-acc { overflow: hidden; }
 .xp-acc-inner { padding: 6px 4px 18px 8px; }
 .xp-acc-inner .job-summary { margin-top: 4px; }
+.xp-mobile .xp-row-arrow.xp-chev { display: inline-block; color: var(--muted); }
