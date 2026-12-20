@@ -14,7 +14,7 @@ All text lives in typed data files, so most updates never touch a component:
 | `src/data/experience.ts` | Jobs shown on the Experience page |
 | `src/data/projects.ts` | Projects (each gets its own `/projects/<slug>` page) and the archive list |
 
-To add a photo, drop it at `public/ria.jpg`; it replaces the "RG" monogram on the About page.
+Skills are grouped in `profile.skills`; each entry can point to an icon in `public/icons/`. The same list feeds the Skills page, the Home toolbox and the terminal's `skills` command.
 
 ## Local development
 
@@ -26,7 +26,11 @@ npm run build    # type-check + production build into dist/
 
 ## Features
 
-- Interactive terminal in the hero (`help`, `projects`, `open 1`, `cd about`, …); press `` ` `` to focus it
+- Interactive terminal in the hero; press `` ` `` to focus it
+  - Commands: `help`, `whoami`, `projects`, `open <n>`, `skills`, `cd <page>`, `ls [-lrth]`, `cat`, `history`, `theme`, …
+  - Tab completion for commands, files, folders and pages; ↑/↓ history
+  - Shell shortcuts: Ctrl+C cancel, Ctrl+L clear, Ctrl+U/W/K edit, Ctrl+A/E move, Ctrl+P/N history
+- Skills page: grouped toolbox with icons, also shown on Home
 - ⌘K / Ctrl+K command palette to jump to any page, project or action
 - Animated network-graph background, page transitions, scroll reveals and count-up stats
 - Procedural, animated SVG illustrations for every project
