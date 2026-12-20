@@ -50,7 +50,7 @@ export const experience: Job[] = [
     logo: "columbia.svg",
     short: "Columbia TA",
     role: "Graduate Teaching Assistant ×2",
-    dates: "Feb 2022 – Dec 2022",
+    dates: "Jan 2022 – Dec 2022",
     location: "New York, NY",
     summary:
       "TA for Advanced Software Engineering (COMS W4156, Prof. Gail Kaiser) and AI in Public Policy (SIPA INAF U6009, Prof. Sameer Maskey). Mentored students' ML projects, held office hours and helped write ML code for real policy use cases.",

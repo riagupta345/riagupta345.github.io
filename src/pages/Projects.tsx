@@ -14,7 +14,7 @@ export default function Projects() {
 
       <Reveal>
         <h3 className="sub-head">From the archive</h3>
-        <p className="muted">Earlier experiments where I learned ML hands-on: sentiment analysis, face recognition, image classification and segmentation.</p>
+        <p className="muted">Early experiments: where I learned ML by breaking things.</p>
       </Reveal>
       <div className="archive">
         {archive.map((a, i) => (

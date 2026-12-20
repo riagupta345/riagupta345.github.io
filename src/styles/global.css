@@ -459,6 +459,8 @@ kbd {
 .marquee-track { display: flex; gap: 46px; width: max-content; animation: marquee 40s linear infinite; font-size: clamp(1.6rem, 3.6vw, 2.6rem); font-weight: 700; letter-spacing: -0.02em; }
 .marquee-track span { color: transparent; -webkit-text-stroke: 1px var(--muted); white-space: nowrap; transition: color 0.3s, -webkit-text-stroke-color 0.3s; }
 .marquee-track span:hover { color: var(--a3); -webkit-text-stroke-color: var(--a3); }
+.marquee-track { align-items: center; }
+.marquee-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--a3); opacity: 0.5; flex: none; }
 @keyframes marquee { to { transform: translateX(-50%); } }
 
 /* ───────────── About ───────────── */

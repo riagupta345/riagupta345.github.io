@@ -58,7 +58,6 @@ export default function Home() {
               {profile.tagline}
             </motion.p>
             <motion.div className="hero-cta" {...fadeUp(0.32)}>
-              <Link to="/experience" className="btn">See my work</Link>
               <span className="socials">
               <a href={profile.links.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><GitHubIcon /></a>
               <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><LinkedInIcon /></a>

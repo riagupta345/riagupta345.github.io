@@ -1,5 +1,5 @@
 import { motion, type HTMLMotionProps } from "framer-motion";
-import { useRef, type ReactNode } from "react";
+import { useRef, type ReactNode, Fragment } from "react";
 import { Link } from "react-router-dom";
 import { profile } from "../data/profile";
 import type { Project, Stat } from "../data/types";
@@ -111,7 +111,10 @@ export function Marquee({ words }: { words: string[] }) {
     <div className="marquee" aria-hidden="true">
       <div className="marquee-track">
         {[...words, ...words].map((w, i) => (
-          <span key={i}>{w}</span>
+          <Fragment key={i}>
+            <span>{w}</span>
+            <i className="marquee-dot" />
+          </Fragment>
         ))}
       </div>
     </div>

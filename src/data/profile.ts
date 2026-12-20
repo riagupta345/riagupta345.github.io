@@ -41,7 +41,8 @@ export const profile: Profile = {
     ],
     "Frameworks & Practices": [
       { name: "Node.js", icon: "nodejs.svg" }, { name: "Flask", icon: "flask.svg" }, { name: "BDD", icon: "bdd.svg" },
-      { name: "TensorFlow", icon: "tensorflow.svg" }, { name: "REST APIs", icon: "rest.svg" },
+      { name: "REST APIs", icon: "rest.svg" }, { name: "PyTorch", icon: "pytorch.svg" },
+      { name: "TensorFlow", icon: "tensorflow.svg" }, { name: "Keras", icon: "keras.svg" },
     ],
     "Streaming & Real-time": [
       { name: "Kafka", icon: "apachekafka.svg" }, { name: "Redis", icon: "redis.svg" }, { name: "Apache Druid", icon: "apachedruid.svg" },
@@ -49,7 +50,7 @@ export const profile: Profile = {
     ],
     "Databases & Search": [
       { name: "PostgreSQL", icon: "postgresql.svg" }, { name: "MySQL", icon: "mysql.svg" }, { name: "MongoDB", icon: "mongodb.svg" },
-      { name: "Elasticsearch", icon: "elasticsearch.svg" }, { name: "Neo4j", icon: "neo4j.svg" },
+      { name: "DynamoDB", icon: "dynamodb.svg" }, { name: "Elasticsearch", icon: "elasticsearch.svg" }, { name: "Neo4j", icon: "neo4j.svg" },
     ],
     "Cloud & Infrastructure": [
       { name: "AWS", icon: "amazonwebservices.svg" }, { name: "GCP", icon: "googlecloud.svg" }, { name: "Docker", icon: "docker.svg" },
