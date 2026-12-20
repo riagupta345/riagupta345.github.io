@@ -179,7 +179,7 @@ const Terminal = forwardRef<TerminalHandle>(function Terminal(_, ref) {
       ),
     cat: (f) =>
       f === "fun-fact.txt"
-        ? print(<span className="t-acc">🥐 will optimize your p90 latency in exchange for a good croissant.</span>)
+        ? print(<span className="t-acc">🍰 will cut your p90 latency for a slice of cake. chocolate gets you p99.</span>)
         : f === "resume.pdf"
           ? commands.resume()
           : print(<span className="t-mut">cat: {f || ""}: no such file. try 'cat fun-fact.txt'</span>),
