@@ -69,7 +69,7 @@ const Terminal = forwardRef<TerminalHandle>(function Terminal(_, ref) {
               <span className="t-pink">{c.padEnd(12)}</span> {d}
             </div>
           ))}
-          <div className="t-mut">  tab completes · ↑/↓ history · ctrl+c cancels · ctrl+u/w/k edit</div>
+          <div className="t-mut">  tab completes · ↑/↓ history · ctrl+c cancels · ctrl+l clears</div>
         </>
       ),
     whoami: () =>
@@ -172,13 +172,20 @@ const Terminal = forwardRef<TerminalHandle>(function Terminal(_, ref) {
       setTheme(getTheme() === "dark" ? "light" : "dark");
       print(<span className="t-mut">theme → {getTheme()}</span>);
     },
-    ls: () =>
-      print(
+    ls: (...a) => {
+      const dir = a.filter((x) => !x.startsWith("-"))[0]?.replace(/^\.?\/|\/$/g, "");
+      if (dir === "projects") return print(<>{projects.map((pr, i) => <div key={pr.slug}><span className="t-mut">{i + 1}</span> {pr.title}</div>)}<span className="t-mut">try 'open 1'</span></>);
+      if (dir === "experience") return commands.experience();
+      if (dir === "about") return print(<span className="t-mut">about/ is a page, not a folder. try 'cd about'</span>);
+      if (dir && FILES.includes(dir)) return print(dir);
+      if (dir) return print(<span className="t-mut">ls: {dir}: no such file or directory</span>);
+      return print(
         <>
           <span className="t-vio">experience/</span> <span className="t-vio">projects/</span>{" "}
           <span className="t-vio">about/</span> resume.pdf <span className="t-pink">fun-fact.txt</span>
         </>
-      ),
+      );
+    },
     cat: (f) =>
       f === "fun-fact.txt"
         ? print(<span className="t-acc">🍰 will cut your p90 latency for a slice of cake. chocolate gets you p99.</span>)
@@ -215,6 +222,11 @@ const Terminal = forwardRef<TerminalHandle>(function Terminal(_, ref) {
     exit: () => print(<span className="t-mut">there is no escape. but you can scroll ↓</span>),
     date: () => print(<span className="t-mut">{new Date().toString()}</span>),
     echo: (...a) => print(a.join(" ")),
+    less: (f) => commands.cat(f),
+    more: (f) => commands.cat(f),
+    head: (f) => commands.cat(f),
+    tail: (f) => commands.cat(f),
+    vim: () => print(<span className="t-mut">opening vim… just kidding. nobody here knows how to exit it.</span>),
     pwd: () => print("/home/ria/portfolio"),
     history: () =>
       print(
@@ -315,7 +327,7 @@ const Terminal = forwardRef<TerminalHandle>(function Terminal(_, ref) {
       }
       const map: Record<string, () => void> = {
         l: () => setLines([]),                                                  // clear screen
-        u: () => { setInput(input.slice(pos)); at(0); },                        // cut to line start
+        u: () => setInput(""),                                                  // kill line (zsh)
         k: () => setInput(input.slice(0, pos)),                                 // cut to line end
         a: () => at(0),                                                         // jump to start
         e: () => at(input.length),                                              // jump to end
@@ -347,11 +359,14 @@ const Terminal = forwardRef<TerminalHandle>(function Terminal(_, ref) {
       const word = parts[parts.length - 1];
       let cmd = parts[0].toLowerCase();
       if (cmd === "sudo" && parts.length > 2) cmd = parts[1].toLowerCase();
+      const DIRS = ["experience/", "projects/", "about/"];
       const pool =
-        parts.length === 1 ? Object.keys(commands)
-        : cmd === "cat" || cmd === "rm" ? FILES
+        parts.length === 1 || (cmd === "sudo" && parts.length === 2) ? Object.keys(commands)
+        : ["cat", "rm", "less", "more", "head", "tail", "vim"].includes(cmd) ? FILES
+        : cmd === "ls" ? [...DIRS, ...FILES]
         : cmd === "cd" ? Object.keys(ROUTES)
         : cmd === "open" ? projects.map((_, i) => String(i + 1))
+        : cmd === "sudo" ? ["hire"]
         : [];
       const m = pool.filter((k) => k.startsWith(word.toLowerCase()));
       if (!m.length) return;
@@ -359,7 +374,10 @@ const Terminal = forwardRef<TerminalHandle>(function Terminal(_, ref) {
       let common = m[0];
       for (const x of m) while (!x.startsWith(common)) common = common.slice(0, -1);
       const done = m.length === 1 ? common + (parts.length === 1 ? " " : "") : common;
-      setInput([...parts.slice(0, -1), done].join(" "));
+      const next = [...parts.slice(0, -1), done].join(" ");
+      setInput(next);
+      const el = e.currentTarget;
+      requestAnimationFrame(() => el.setSelectionRange(next.length, next.length));
       if (m.length > 1 && common === word)
         print(
           <>
