@@ -666,7 +666,7 @@ kbd {
 .xp-home .xp-row .logo-tile { grid-row: 1 / span 2; }
 .xp-home .xp-row-dates { grid-column: 2; grid-row: 2; }
 .xp-home .xp-row-arrow { grid-column: 3; grid-row: 1 / span 2; }
-.xp-map { max-width: 900px; margin: 0 0 30px; }
+.xp-map { margin: 0 0 30px; }
 .map-city.hoverable { cursor: pointer; }
 .map-city .map-hit, .map-city.home .map-hit { fill: transparent; stroke: none; }
 .map-city.hoverable:hover text { fill: var(--a3); }
@@ -679,3 +679,6 @@ kbd {
   .xp-map { display: none; }
 }
 .xp-home .xp-row-dates { white-space: normal; margin-top: 0; line-height: 1.5; }
+
+.t-short { display: none; }
+@media (max-width: 560px) { .t-long { display: none; } .t-short { display: inline; } }

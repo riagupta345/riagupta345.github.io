@@ -244,7 +244,10 @@ const Terminal = forwardRef<TerminalHandle>(function Terminal(_, ref) {
         print(
           <>
             {"\n"}
-            <span className="t-mut">Type a command, or tap one below ↓</span>
+            <span className="t-intro">
+              <span className="t-mut">Type</span> <span className="t-pink">help</span><span className="t-short t-mut">,</span>{" "}
+              <span className="t-mut"><span className="t-long">to explore, or tap a command below ↓</span><span className="t-short">or tap a command ↓</span></span>
+            </span>
           </>
         );
     })();
