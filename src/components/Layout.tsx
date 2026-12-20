@@ -37,9 +37,13 @@ export default function Layout() {
 
   // Privacy-friendly page counts (GoatCounter: no cookies, no personal data). One count per route.
   useEffect(() => {
-    const send = () => window.goatcounter?.count?.({ path: location.pathname });
-    if (window.goatcounter?.count) return void send();
-    const t = setTimeout(send, 2000);
+    // The counter script loads async: send now if ready, else retry for up to 10s (slow phones).
+    let tries = 0;
+    const tick = () => {
+      if (window.goatcounter?.count) return void window.goatcounter.count({ path: location.pathname });
+      if (++tries < 20) t = setTimeout(tick, 500);
+    };
+    let t = setTimeout(tick, 0);
     return () => clearTimeout(t);
   }, [location.pathname]);
 
