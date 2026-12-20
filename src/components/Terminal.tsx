@@ -71,7 +71,7 @@ const Terminal = forwardRef<TerminalHandle>(function Terminal(_, ref) {
       print(
         <>
           <span className="t-acc">Ria Gupta</span>: backend software engineer @ Bloomberg.{"\n"}6 yrs of distributed systems,
-          streaming pipelines & low-latency services.{"\n"}M.S. CS (ML) @ Columbia · ex-Salesforce · ex-Samsung Research.{"\n"}
+          streaming pipelines & low-latency services.{"\n"}MS in Computer Science @ Columbia · ex-Salesforce · ex-Samsung Research.{"\n"}
           <span className="t-mut">NYC-based, open to the SF Bay Area.</span>
         </>
       ),
