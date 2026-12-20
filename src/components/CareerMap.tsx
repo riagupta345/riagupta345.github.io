@@ -13,7 +13,17 @@ const CITIES = {
   nyc: { name: "New York", at: xy(-74, 40.7), dx: 12, dy: 4, anchor: "start" },
   sf: { name: "San Francisco", at: xy(-122.4, 37.8), dx: -8, dy: 26, anchor: "start" },
 } as const;
-type City = keyof typeof CITIES;
+export type City = keyof typeof CITIES;
+export const cityName = (c: City) => CITIES[c].name;
+
+/** Where each job was based, for highlighting from the experience list. */
+export const JOB_CITY: Record<string, City> = {
+  bloomberg: "nyc",
+  columbia: "nyc",
+  salesforce: "sf",
+  samsung: "blr",
+  "samsung-intern": "blr",
+};
 
 /* Each leg bends upward by `lift` (a share of its length; negative bends down). */
 const LEGS: { from: City; to: City; lift: number }[] = [
@@ -30,10 +40,10 @@ const arc = (a: readonly number[], b: readonly number[], lift: number) => {
 };
 
 /** Dotted world map with the cities I've lived and worked in, drawn as a route. */
-export default function CareerMap() {
+export default function CareerMap({ compact = false, active = "nyc" }: { compact?: boolean; active?: City }) {
   const dots = useMemo(() => DOTS.split(";").map((p) => p.split(",").map(Number)), []);
   return (
-    <figure className="career-map">
+    <figure className={`career-map ${compact ? "compact" : ""}`}>
       <svg viewBox={`0 0 ${MAP.w} ${MAP.h}`} role="img" aria-label="Map: Delhi, Bengaluru, New York, San Francisco, then back to New York">
         <g className="map-land">
           {dots.map(([x, y], i) => (
@@ -53,17 +63,21 @@ export default function CareerMap() {
         ))}
         {(Object.keys(CITIES) as City[]).map((k) => {
           const c = CITIES[k];
-          const home = k === "nyc";
+          const home = k === active;
           return (
             <g key={k} className={`map-city ${home ? "home" : ""}`}>
-              {home && <circle className="map-pulse" cx={c.at[0]} cy={c.at[1]} r={7} />}
-              <circle cx={c.at[0]} cy={c.at[1]} r={home ? 6 : 4.5} />
-              <text x={c.at[0] + c.dx} y={c.at[1] + c.dy} textAnchor={c.anchor}>{c.name}</text>
+              {home && <circle className="map-pulse" cx={c.at[0]} cy={c.at[1]} r={compact ? 12 : 7} />}
+              <circle cx={c.at[0]} cy={c.at[1]} r={home ? (compact ? 11 : 6) : compact ? 7 : 4.5} />
+              {(!compact || home) && (
+                <text x={c.at[0] + (compact ? c.dx * 2 : c.dx)} y={c.at[1] + (compact ? c.dy * 1.8 : c.dy)} textAnchor={c.anchor}>
+                  {c.name}
+                </text>
+              )}
             </g>
           );
         })}
       </svg>
-      <figcaption>Delhi → Bengaluru → New York, a summer in San Francisco, and back to New York.</figcaption>
+      {!compact && <figcaption>Delhi → Bengaluru → New York, a summer in San Francisco, and back to New York.</figcaption>}
     </figure>
   );
 }

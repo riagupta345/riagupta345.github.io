@@ -1,11 +1,12 @@
 import { motion } from "framer-motion";
-import { useEffect, useRef } from "react";
+import { useEffect, useRef, useState } from "react";
 import { Link } from "react-router-dom";
 import NetworkCanvas from "../components/NetworkCanvas";
 import Terminal, { type TerminalHandle } from "../components/Terminal";
 import { GitHubIcon, LinkedInIcon, MailIcon } from "../components/Icons";
 import Toolbox from "../components/Toolbox";
 import { Logo } from "../components/ExperienceTabs";
+import CareerMap, { JOB_CITY, cityName } from "../components/CareerMap";
 import ProjectBrowser from "../components/ProjectBrowser";
 import { ContactCard, Marquee, Reveal, SectionHead, StatGrid } from "../components/ui";
 import { experience } from "../data/experience";
@@ -23,6 +24,8 @@ const fadeUp = (delay: number) => ({
 export default function Home() {
   const role = useTypewriter(profile.roles);
   const term = useRef<TerminalHandle>(null);
+  const [hover, setHover] = useState<string | null>(null);
+  const hoverJob = experience.find((j) => j.id === hover) ?? experience[0];
 
   // Backtick focuses the terminal
   useEffect(() => {
@@ -87,20 +90,35 @@ export default function Home() {
 
       <section className="section">
         <SectionHead kicker="Experience" title="Where I've worked." />
-        <div className="xp-list xp-timeline">
-          {experience.map((j, i) => (
-            <Reveal key={j.id} delay={i * 0.05}>
-              <Link to="/experience" state={{ job: j.id }} className="xp-row" style={{ ["--c" as string]: j.color }}>
-                <Logo src={j.logo} alt={j.company} />
-                <span className="xp-row-main">
-                  <span className="xp-row-co">{j.company}</span>
-                  <span className="xp-row-role">{j.role}</span>
-                </span>
-                <span className="xp-row-dates">{j.dates}</span>
-                <span className="xp-row-arrow" aria-hidden="true">→</span>
-              </Link>
-            </Reveal>
-          ))}
+        <div className="xp-home">
+          <div className="xp-list xp-timeline" onMouseLeave={() => setHover(null)}>
+            {experience.map((j, i) => (
+              <Reveal key={j.id} delay={i * 0.05}>
+                <Link
+                  to="/experience"
+                  state={{ job: j.id }}
+                  className="xp-row"
+                  style={{ ["--c" as string]: j.color }}
+                  onMouseEnter={() => setHover(j.id)}
+                  onFocus={() => setHover(j.id)}
+                >
+                  <Logo src={j.logo} alt={j.company} />
+                  <span className="xp-row-main">
+                    <span className="xp-row-co">{j.company}</span>
+                    <span className="xp-row-role">{j.role}</span>
+                  </span>
+                  <span className="xp-row-dates">{j.dates}</span>
+                  <span className="xp-row-arrow" aria-hidden="true">→</span>
+                </Link>
+              </Reveal>
+            ))}
+          </div>
+          <Reveal className="xp-map-col" aria-hidden="true">
+            <CareerMap compact active={JOB_CITY[hoverJob.id]} />
+            <p className="xp-map-note">
+              <span className="dot" /> {cityName(JOB_CITY[hoverJob.id])} · {hoverJob.short}
+            </p>
+          </Reveal>
         </div>
       </section>
 

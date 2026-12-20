@@ -660,3 +660,22 @@ kbd {
 }
 .xp-timeline > :first-child .xp-row::before { background: var(--a3); border-color: var(--a3); box-shadow: 0 0 0 4px color-mix(in srgb, var(--a3) 22%, transparent); }
 .xp-timeline .xp-row:hover::before { border-color: var(--c); }
+
+/* home: experience list with a linked mini map */
+.xp-home { display: grid; grid-template-columns: minmax(0, 1.1fr) minmax(0, 1fr); gap: 36px; align-items: start; }
+.xp-home .xp-row { grid-template-columns: auto minmax(0, 1fr) auto; row-gap: 2px; }
+.xp-home .xp-row .logo-tile { grid-row: 1 / span 2; }
+.xp-home .xp-row-dates { grid-column: 2; grid-row: 2; }
+.xp-home .xp-row-arrow { grid-column: 3; grid-row: 1 / span 2; }
+.xp-map-col { position: sticky; top: 110px; padding: 22px; border: 1px solid var(--line); border-radius: var(--radius); background: var(--card); }
+.career-map.compact .map-city text { font-size: 38px; stroke-width: 9px; }
+.career-map.compact .map-city circle { stroke-width: 4; }
+.career-map.compact .map-land circle { r: 2.6; }
+.career-map.compact .map-leg { stroke-width: 3; }
+.map-city circle, .map-city text { transition: fill 0.3s, stroke 0.3s; }
+.xp-map-note { margin-top: 14px; font-family: var(--mono); font-size: 0.85rem; color: var(--muted); display: flex; align-items: center; gap: 8px; }
+.xp-map-note .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--a3); }
+@media (max-width: 980px) {
+  .xp-home { grid-template-columns: minmax(0, 1fr); }
+  .xp-map-col { display: none; }
+}
