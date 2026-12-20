@@ -21,5 +21,7 @@ writeFileSync(
     urls.map((u) => `  <url><loc>${SITE}/${u}</loc></url>`).join("\n") +
     `\n</urlset>\n`
 );
-writeFileSync("dist/robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\n`);
+// Plain-text sitemap too (one URL per line), which Google also accepts.
+writeFileSync("dist/sitemap.txt", urls.map((u) => `${SITE}/${u}`).join("\n") + "\n");
+writeFileSync("dist/robots.txt", `User-agent: *\nAllow: /\n\nSitemap: ${SITE}/sitemap.xml\nSitemap: ${SITE}/sitemap.txt\n`);
 console.log(`spa-routes: wrote ${routes.length} route pages + 404.html`);
