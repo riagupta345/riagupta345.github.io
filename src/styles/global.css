@@ -681,7 +681,11 @@ kbd {
 .xp-map-note { margin-top: 14px; font-family: var(--mono); font-size: 0.85rem; color: var(--muted); display: flex; align-items: center; gap: 8px; }
 .xp-map-note .dot { width: 8px; height: 8px; border-radius: 50%; background: var(--a3); }
 @media (max-width: 760px) {
-  .xp-map { display: none; }
+  .xp-map { margin-bottom: 22px; }
+  .map-city text { font-size: 30px; stroke-width: 6px; }
+  .map-city circle:not(.map-hit):not(.map-pulse) { r: 8px; }
+  .map-leg { stroke-width: 3; }
+  .xp-map-note { font-size: 0.75rem; }
 }
 .xp-home .xp-row-dates { white-space: normal; margin-top: 0; line-height: 1.5; }
 
