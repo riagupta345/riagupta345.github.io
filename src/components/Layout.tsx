@@ -21,12 +21,31 @@ function FrozenOutlet() {
 }
 
 const NAV = [
-  { to: "/", label: "Home", end: true },
-  { to: "/experience", label: "Experience" },
-  { to: "/projects", label: "Projects" },
-  { to: "/skills", label: "Skills" },
-  { to: "/about", label: "About" },
+  { to: "/", label: "Home", end: true, icon: "home" },
+  { to: "/experience", label: "Experience", icon: "work" },
+  { to: "/projects", label: "Projects", icon: "code" },
+  { to: "/skills", label: "Skills", icon: "layers" },
+  { to: "/about", label: "About", icon: "user" },
 ];
+
+/** Small line icons for the phone tab bar (24×24, drawn with currentColor). */
+const TAB_ICONS: Record<string, React.ReactNode> = {
+  home: <path d="M3 10.5 12 3l9 7.5V20a1 1 0 0 1-1 1h-5v-6h-6v6H4a1 1 0 0 1-1-1z" />,
+  work: (
+    <>
+      <rect x="3" y="7" width="18" height="13" rx="2" />
+      <path d="M8 7V5a2 2 0 0 1 2-2h4a2 2 0 0 1 2 2v2M3 13h18" />
+    </>
+  ),
+  code: <path d="m8 7-5 5 5 5M16 7l5 5-5 5M14 4l-4 16" />,
+  layers: <path d="m12 3 9 5-9 5-9-5zM3 13l9 5 9-5" />,
+  user: (
+    <>
+      <circle cx="12" cy="8" r="4" />
+      <path d="M4 21a8 8 0 0 1 16 0" />
+    </>
+  ),
+};
 
 export default function Layout() {
   const { progress, scrolled } = useScrollProgress();
@@ -125,6 +144,18 @@ export default function Layout() {
           psst: press <kbd>⌘</kbd> <kbd>K</kbd> to jump anywhere
         </p>
       </footer>
+
+      {/* Phones only: app-style tab bar so the other pages are always one tap away */}
+      <nav className="tabbar" aria-label="Pages">
+        {NAV.map((n) => (
+          <NavLink key={n.to} to={n.to} end={n.end} className={({ isActive }) => (isActive ? "active" : "")}>
+            <svg className="tabbar-icon" viewBox="0 0 24 24" aria-hidden="true">
+              {TAB_ICONS[n.icon]}
+            </svg>
+            <span className="tabbar-label">{n.label}</span>
+          </NavLink>
+        ))}
+      </nav>
 
       <CommandPalette open={palette} setOpen={setPalette} />
     </>

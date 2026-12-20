@@ -86,12 +86,12 @@ export default function Home() {
       </section>
 
       <section className="section" id="numbers">
-        <SectionHead kicker="By the numbers" title="Systems at scale, measured." />
+        <SectionHead kicker="By the numbers" title="Systems at scale, measured." to="/about" more="About page" />
         <StatGrid stats={profile.stats} />
       </section>
 
       <section className="section">
-        <SectionHead kicker="Experience" title="Where I've worked." />
+        <SectionHead kicker="Experience" title="Where I've worked." to="/experience" more="Experience page" />
         <Reveal className="xp-map" aria-hidden="true">
           <CareerMap caption={false} active={mapCity} onHover={setHoverCity} />
           <p className="xp-map-note">
@@ -123,16 +123,17 @@ export default function Home() {
       </section>
 
       <section className="section" id="skills">
-        <SectionHead kicker="Toolbox" title="What I work with." />
+        <SectionHead kicker="Toolbox" title="What I work with." to="/skills" more="Skills page" />
         <Toolbox />
       </section>
 
       <section className="section">
-        <SectionHead kicker="Projects" title="Things I've built." />
+        <SectionHead kicker="Projects" title="Things I've built." to="/projects" more="Projects page" />
         <ProjectBrowser />
       </section>
 
       <Marquee words={WORDS} />
+
       <ContactCard />
     </>
   );

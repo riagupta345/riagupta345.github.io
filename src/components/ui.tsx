@@ -1,6 +1,6 @@
 import { motion, type HTMLMotionProps } from "framer-motion";
 import { useRef, type ReactNode, Fragment } from "react";
-import { Link } from "react-router-dom";
+import { Link, useLocation } from "react-router-dom";
 import { profile } from "../data/profile";
 import type { Project, Stat } from "../data/types";
 import { copyText, useCountUp } from "../hooks/hooks";
@@ -24,11 +24,31 @@ export function Reveal({ children, delay = 0, ...rest }: { children: ReactNode; 
 }
 
 /* ───────── Section heading ───────── */
-export function SectionHead({ kicker, title, children }: { kicker: string; title: ReactNode; children?: ReactNode }) {
+export function SectionHead({
+  kicker,
+  title,
+  children,
+  to,
+  more = "Full page",
+}: {
+  kicker: string;
+  title: ReactNode;
+  children?: ReactNode;
+  /** When set, shows a "more →" pill linking to this section's full page. */
+  to?: string;
+  more?: string;
+}) {
   return (
     <Reveal className="section-head">
       <span className="kicker">{kicker}</span>
-      <h2>{title}</h2>
+      <div className="section-title-row">
+        <h2>{title}</h2>
+        {to && (
+          <Link to={to} className="section-more" aria-label={more} title={more}>
+            <span aria-hidden="true">→</span>
+          </Link>
+        )}
+      </div>
       {children && <p className="section-sub">{children}</p>}
     </Reveal>
   );
@@ -125,6 +145,7 @@ export function Marquee({ words }: { words: string[] }) {
 export function ContactCard() {
   const toast = useToast();
   const copy = async (e: string) => toast((await copyText(e)) ? `Copied ${e} ✓` : e);
+  const pathname = useLocation().pathname.replace(/\/$/, "");
   return (
     <section className="section contact" id="contact">
       <Reveal className="contact-card">
@@ -146,6 +167,11 @@ export function ContactCard() {
           <a className="btn btn-ghost" href={profile.links.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           <a className="btn btn-ghost" href={profile.links.resume} target="_blank" rel="noopener noreferrer">Résumé ↗</a>
         </div>
+        {pathname === "" /* Home only */ && (
+          <Link to="/about" className="contact-more">
+            More about me <span aria-hidden="true">→</span>
+          </Link>
+        )}
       </Reveal>
     </section>
   );
