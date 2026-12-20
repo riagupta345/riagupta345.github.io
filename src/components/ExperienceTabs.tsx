@@ -3,6 +3,7 @@ import { useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { useMediaQuery } from "../hooks/hooks";
 import { experience } from "../data/experience";
+import CareerMap, { cityName, JOB_CITY } from "./CareerMap";
 import TenancyDiagram from "./TenancyDiagram";
 import { Emph, Reveal } from "./ui";
 
@@ -68,7 +69,16 @@ function MobileTimeline({ initial }: { initial: string }) {
         if (el && el.getBoundingClientRect().top < 70) el.scrollIntoView({ behavior: "smooth", block: "start" });
       }, 320);
   };
+  const city = JOB_CITY[open ?? initial];
   return (
+    <>
+    {/* Map on top: the open job's city is lit up */}
+    <div className="xp-map xp-map-mobile" aria-hidden="true">
+      <CareerMap caption={false} active={city} />
+      <p className="xp-map-note">
+        <span className="dot" /> {cityName(city)} · {experience.filter((j) => JOB_CITY[j.id] === city).map((j) => j.short).join(", ")}
+      </p>
+    </div>
     <div className="xp-list xp-timeline xp-home xp-mobile">
       {experience.map((j) => {
         const isOpen = open === j.id;
@@ -109,6 +119,7 @@ function MobileTimeline({ initial }: { initial: string }) {
         );
       })}
     </div>
+    </>
   );
 }
 

@@ -1,6 +1,6 @@
 import { motion, type HTMLMotionProps } from "framer-motion";
 import { useRef, type ReactNode, Fragment } from "react";
-import { Link, useLocation } from "react-router-dom";
+import { Link } from "react-router-dom";
 import { profile } from "../data/profile";
 import type { Project, Stat } from "../data/types";
 import { copyText, useCountUp } from "../hooks/hooks";
@@ -145,7 +145,6 @@ export function Marquee({ words }: { words: string[] }) {
 export function ContactCard() {
   const toast = useToast();
   const copy = async (e: string) => toast((await copyText(e)) ? `Copied ${e} ✓` : e);
-  const pathname = useLocation().pathname.replace(/\/$/, "");
   return (
     <section className="section contact" id="contact">
       <Reveal className="contact-card">
@@ -167,11 +166,6 @@ export function ContactCard() {
           <a className="btn btn-ghost" href={profile.links.github} target="_blank" rel="noopener noreferrer">GitHub ↗</a>
           <a className="btn btn-ghost" href={profile.links.resume} target="_blank" rel="noopener noreferrer">Résumé ↗</a>
         </div>
-        {pathname === "" /* Home only */ && (
-          <Link to="/about" className="contact-more">
-            More about me <span aria-hidden="true">→</span>
-          </Link>
-        )}
       </Reveal>
     </section>
   );

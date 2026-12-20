@@ -86,7 +86,7 @@ export default function Home() {
       </section>
 
       <section className="section" id="numbers">
-        <SectionHead kicker="By the numbers" title="Systems at scale, measured." to="/about" more="About page" />
+        <SectionHead kicker="By the numbers" title="Systems at scale, measured." />
         <StatGrid stats={profile.stats} />
       </section>
 
@@ -130,6 +130,26 @@ export default function Home() {
       <section className="section">
         <SectionHead kicker="Projects" title="Things I've built." to="/projects" more="Projects page" />
         <ProjectBrowser />
+      </section>
+
+      <section className="section">
+        <SectionHead kicker="About" title="A little about me." to="/about" more="About page" />
+        <Reveal className="home-about">
+          <img className="home-about-photo" src="/ria.jpg" alt="Ria Gupta" />
+          <div className="home-about-text">
+            <p>
+              A software engineer at heart. I'm happiest building backend systems that scale, tackling the hard
+              parts of data, and turning slow into fast.
+            </p>
+            <div className="badges home-about-badges">
+              <span className="badge">🎓 Columbia MS CS</span>
+              <span className="badge">🌐 English · Hindi · French</span>
+              <span className="badge">🍜 Food critic</span>
+              <span className="badge">🧁 Baker</span>
+              <span className="badge">🧭 Traveller</span>
+            </div>
+          </div>
+        </Reveal>
       </section>
 
       <Marquee words={WORDS} />
