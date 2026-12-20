@@ -1,7 +1,9 @@
-import { ContactCard, Reveal, SectionHead, SkillGroups } from "../components/ui";
+import { Link } from "react-router-dom";
+import { Logo } from "../components/ExperienceTabs";
+import { ContactCard, Reveal, SectionHead } from "../components/ui";
 import { profile } from "../data/profile";
 
-const OFF_ICONS = ["🍜", "🧁", "🧭"];
+const OFF_ICONS = ["🍜", "🧁", "🧭", "🗺️"];
 
 export default function About() {
   return (
@@ -17,7 +19,7 @@ export default function About() {
             </div>
             <div className="avatar-ring" />
             <div className="badges">
-              <span className="badge">📍 New York</span>
+              <span className="badge">💼 6+ yrs backend</span>
               <span className="badge">🎓 Columbia MS CS</span>
               <span className="badge">🗣 EN · HI · FR</span>
             </div>
@@ -26,13 +28,13 @@ export default function About() {
             {profile.about.map((p) => (
               <p key={p.slice(0, 20)}>{p}</p>
             ))}
+            <p className="about-links">
+              <Link to="/experience">Experience →</Link>
+              <Link to="/projects">Projects →</Link>
+              <Link to="/#skills">Skills →</Link>
+            </p>
           </Reveal>
         </div>
-      </section>
-
-      <section className="section">
-        <SectionHead kicker="Toolbox" title="What I work with." />
-        <SkillGroups />
       </section>
 
       <section className="section">
@@ -40,7 +42,10 @@ export default function About() {
         <div className="edu-grid">
           {profile.education.map((e, i) => (
             <Reveal key={e.school} delay={i * 0.08} className="edu">
-              <h3>{e.school}</h3>
+              <div className="edu-head">
+                <Logo src={e.logo} alt={`${e.school} logo`} className="edu-logo" />
+                <h3>{e.school}</h3>
+              </div>
               <div className="deg">{e.degree}</div>
               <div className="meta">
                 <span>{e.dates}</span>

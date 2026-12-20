@@ -18,6 +18,7 @@ export interface Job {
   company: string;
   color: string;
   logo: string;
+  short: string;
   role: string;
   dates: string;
   location: string;
@@ -32,6 +33,7 @@ export interface Project {
   short: string;
   dates: string;
   context?: string;
+  collaborators?: { name: string; url: string }[];
   category: ProjectCategory;
   art: ArtKind;
   repo?: string;
@@ -49,6 +51,7 @@ export interface ArchiveRepo {
 
 export interface Education {
   school: string;
+  logo: string;
   degree: string;
   dates: string;
   detail: string;
@@ -71,7 +74,7 @@ export interface Profile {
   emails: string[];
   links: { linkedin: string; github: string; resume: string };
   stats: Stat[];
-  skills: Record<string, string[]>;
+  skills: Record<string, { name: string; icon?: string }[]>;
   education: Education[];
   honors: Honor[];
   certifications: string[];

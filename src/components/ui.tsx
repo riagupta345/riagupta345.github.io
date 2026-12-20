@@ -1,8 +1,8 @@
 import { motion, type HTMLMotionProps } from "framer-motion";
-import { useRef, useState, type ReactNode } from "react";
+import { useRef, type ReactNode } from "react";
 import { Link } from "react-router-dom";
 import { profile } from "../data/profile";
-import type { Job, Project, Stat } from "../data/types";
+import type { Project, Stat } from "../data/types";
 import { copyText, useCountUp } from "../hooks/hooks";
 import { GitHubIcon } from "./Icons";
 import ProjectArt from "./ProjectArt";
@@ -63,64 +63,6 @@ export function Emph({ text }: { text: string }) {
   return <>{parts.map((p, i) => (i % 2 ? <b key={i}>{p}</b> : p))}</>;
 }
 
-/* ───────── Experience card ───────── */
-export function JobCard({ job, defaultOpen = false, index = 0 }: { job: Job; defaultOpen?: boolean; index?: number }) {
-  const [open, setOpen] = useState(defaultOpen);
-  return (
-    <Reveal delay={index * 0.05} className="job" style={{ ["--c" as string]: job.color }}>
-      <span className="job-dot" />
-      <div className="job-card">
-        <div className="job-top">
-          <div className="job-logo">{job.logo}</div>
-          <div className="job-head">
-            <h3>{job.company}</h3>
-            <div className="job-role">{job.role}</div>
-          </div>
-          <div className="job-meta">
-            {job.dates}
-            <br />
-            {job.location}
-          </div>
-        </div>
-        <p className="job-summary">{job.summary}</p>
-        {job.groups && (
-          <motion.div
-            initial={false}
-            animate={{ height: open ? "auto" : 0, opacity: open ? 1 : 0 }}
-            transition={{ duration: 0.45, ease: [0.2, 0.8, 0.2, 1] }}
-            style={{ overflow: "hidden" }}
-          >
-            {job.groups.map((g, gi) => (
-              <div className="job-group" key={gi}>
-                {g.title && <h4>{g.title}</h4>}
-                <ul>
-                  {g.bullets.map((b) => (
-                    <li key={b}>
-                      <Emph text={b} />
-                    </li>
-                  ))}
-                </ul>
-              </div>
-            ))}
-          </motion.div>
-        )}
-        <div className="job-foot">
-          <div className="tags">
-            {job.tags.map((t) => (
-              <span className="tag" key={t}>{t}</span>
-            ))}
-          </div>
-          {job.groups && (
-            <button className="toggle" aria-expanded={open} onClick={() => setOpen((o) => !o)}>
-              {open ? "Less" : "Details"} <span className={`arr ${open ? "up" : ""}`}>▾</span>
-            </button>
-          )}
-        </div>
-      </div>
-    </Reveal>
-  );
-}
-
 /* ───────── Project card (spotlight follows cursor) ───────── */
 export function ProjectCard({ p, index = 0 }: { p: Project; index?: number }) {
   const ref = useRef<HTMLAnchorElement>(null);
@@ -164,26 +106,6 @@ export function ProjectCard({ p, index = 0 }: { p: Project; index?: number }) {
   );
 }
 
-/* ───────── Skills ───────── */
-const SKILL_ICONS = ["</>", "≋", "☁", "◉"];
-export const SkillGroups = () => (
-  <div className="skill-groups">
-    {Object.entries(profile.skills).map(([g, list], i) => (
-      <Reveal key={g} delay={i * 0.06} className="skill-group">
-        <h3>
-          <span className="ico">{SKILL_ICONS[i % SKILL_ICONS.length]}</span>
-          {g}
-        </h3>
-        <div className="skill-list">
-          {list.map((s) => (
-            <span className="skill" key={s}>{s}</span>
-          ))}
-        </div>
-      </Reveal>
-    ))}
-  </div>
-);
-
 export function Marquee({ words }: { words: string[] }) {
   return (
     <div className="marquee" aria-hidden="true">
@@ -208,6 +130,7 @@ export function ContactCard() {
           Let's build something <span className="grad">fast</span>.
         </h2>
         <p>I'm always happy to talk distributed systems, streaming infra, ML platforms, or a great new restaurant.</p>
+        <p className="contact-loc">Based in New York · open to roles in the San Francisco Bay Area</p>
         <div className="contact-actions">
           {profile.emails.map((e) => (
             <button key={e} className="btn" onClick={() => copy(e)} title="Copy email">

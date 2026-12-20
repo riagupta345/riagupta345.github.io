@@ -4,6 +4,7 @@ import { Link } from "react-router-dom";
 import NetworkCanvas from "../components/NetworkCanvas";
 import Terminal, { type TerminalHandle } from "../components/Terminal";
 import { GitHubIcon, LinkedInIcon, MailIcon } from "../components/Icons";
+import Toolbox from "../components/Toolbox";
 import { ContactCard, Emph, Marquee, ProjectCard, Reveal, SectionHead, StatGrid } from "../components/ui";
 import { experience } from "../data/experience";
 import { profile } from "../data/profile";
@@ -45,7 +46,7 @@ export default function Home() {
         <div className="hero-inner">
           <div className="hero-text">
             <motion.p className="eyebrow" {...fadeUp(0)}>
-              <span className="pulse" /> {profile.headline} · New York
+              <span className="pulse" /> {profile.headline}
             </motion.p>
             <motion.h1 {...fadeUp(0.08)}>
               Hi, I'm <span className="grad">{profile.name}</span>.
@@ -76,12 +77,20 @@ export default function Home() {
             <Terminal ref={term} />
           </motion.div>
         </div>
-        <a href="#numbers" className="scroll-cue" aria-label="Scroll down"><span /></a>
+        <a href="#numbers" className="scroll-cue" aria-label="Scroll down">
+          <span className="scroll-text">scroll</span>
+          <span className="scroll-arrow" aria-hidden="true">↓</span>
+        </a>
       </section>
 
       <section className="section" id="numbers">
         <SectionHead kicker="By the numbers" title="Systems at scale, measured." />
         <StatGrid stats={profile.stats} />
+      </section>
+
+      <section className="section" id="skills">
+        <SectionHead kicker="Toolbox" title="What I work with." />
+        <Toolbox />
       </section>
 
       <section className="section">

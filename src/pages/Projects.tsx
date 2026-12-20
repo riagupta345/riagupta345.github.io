@@ -8,8 +8,8 @@ import type { ProjectCategory } from "../data/types";
 const FILTERS: { id: "all" | ProjectCategory; label: string }[] = [
   { id: "all", label: "All" },
   { id: "ml", label: "ML & Vision" },
-  { id: "nlp", label: "NLP & IR" },
   { id: "cloud", label: "Cloud & Serverless" },
+  { id: "nlp", label: "NLP & IR" },
 ];
 
 export default function Projects() {

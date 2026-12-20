@@ -9,7 +9,7 @@ export default function NotFound() {
           <span className="dot r" />
           <span className="dot y" />
           <span className="dot g" />
-          <span className="term-title">ria@nyc: ~ (zsh)</span>
+          <span className="term-title">ria@portfolio: ~ (zsh)</span>
         </div>
         <div className="term-body short">
           <div className="line">

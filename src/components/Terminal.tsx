@@ -70,8 +70,9 @@ const Terminal = forwardRef<TerminalHandle>(function Terminal(_, ref) {
     whoami: () =>
       print(
         <>
-          <span className="t-acc">Ria Gupta</span>: backend engineer @ Bloomberg, NYC.{"\n"}6 yrs of distributed systems,
-          streaming pipelines & low-latency services.{"\n"}M.S. CS (ML) @ Columbia · ex-Salesforce · ex-Samsung Research.
+          <span className="t-acc">Ria Gupta</span>: backend software engineer @ Bloomberg.{"\n"}6 yrs of distributed systems,
+          streaming pipelines & low-latency services.{"\n"}M.S. CS (ML) @ Columbia · ex-Salesforce · ex-Samsung Research.{"\n"}
+          <span className="t-mut">NYC-based, open to the SF Bay Area.</span>
         </>
       ),
     experience: () =>
@@ -107,7 +108,7 @@ const Terminal = forwardRef<TerminalHandle>(function Terminal(_, ref) {
           <>
             <span className="t-pink">{g}</span>
             {"\n  "}
-            {l.join(" · ")}
+            {l.map((s) => s.name).join(" · ")}
           </>
         )
       ),
@@ -276,7 +277,7 @@ const Terminal = forwardRef<TerminalHandle>(function Terminal(_, ref) {
         <span className="dot r" />
         <span className="dot y" />
         <span className="dot g" />
-        <span className="term-title">ria@nyc: ~ (zsh)</span>
+        <span className="term-title">ria@portfolio: ~ (zsh)</span>
       </div>
       <div
         className="term-body"

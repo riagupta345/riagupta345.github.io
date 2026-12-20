@@ -31,7 +31,8 @@ export const projects: Project[] = [
     title: "Model Compression in Deep Vision Networks",
     short: "Pruning & quantization that shrink VGG16 and ResNet18 by up to 52× at ~1% accuracy cost.",
     dates: "Oct – Dec 2022",
-    context: "Columbia · team project on CIFAR-10",
+    context: "Columbia · group project on CIFAR-10",
+    collaborators: [{ name: "Ashutosh Sameer", url: "https://github.com/ashutoshsameer" }],
     category: "ml",
     art: "prune",
     repo: `${GH}/vision-model-compression`,
@@ -46,23 +47,6 @@ export const projects: Project[] = [
       "Compared INT8, static, fixed-point & quantization-aware methods; cut model size & parameters of VGG16 & ResNet18 by 4×",
     ],
     stack: ["PyTorch", "Pruning", "Quantization", "VGG16", "ResNet18", "CIFAR-10"],
-  },
-  {
-    slug: "query-expansion-relation-extraction",
-    title: "Query Expansion & Relation Extraction from Web Search",
-    short: "Relevance feedback to sharpen Google results, and SpanBERT to mine facts from the pages.",
-    dates: "Feb – Mar 2022",
-    category: "nlp",
-    art: "search",
-    highlights: [
-      { value: "IR", label: "relevance-feedback loop" },
-      { value: "SpanBERT", label: "relation extraction" },
-    ],
-    bullets: [
-      "Developed an information retrieval & extraction system that enhances Google Search results with users' relevance feedback",
-      "Used SpanBERT to perform relation extraction and find embedded structured information in natural-language text",
-    ],
-    stack: ["Python", "Google Search", "SpanBERT", "NLP"],
   },
   {
     slug: "voice-photo-album",
@@ -97,6 +81,23 @@ export const projects: Project[] = [
       "Wrote Lambda functions integrating S3, Lex & SQS, and used DynamoDB and ElasticSearch to store scraped data",
     ],
     stack: ["AWS Lambda", "Lex", "SQS", "DynamoDB", "ElasticSearch", "S3"],
+  },
+  {
+    slug: "query-expansion-relation-extraction",
+    title: "Query Expansion & Relation Extraction from Web Search",
+    short: "Relevance feedback to sharpen Google results, and SpanBERT to mine facts from the pages.",
+    dates: "Feb – Mar 2022",
+    category: "nlp",
+    art: "search",
+    highlights: [
+      { value: "IR", label: "relevance-feedback loop" },
+      { value: "SpanBERT", label: "relation extraction" },
+    ],
+    bullets: [
+      "Developed an information retrieval & extraction system that enhances Google Search results with users' relevance feedback",
+      "Used SpanBERT to perform relation extraction and find embedded structured information in natural-language text",
+    ],
+    stack: ["Python", "Google Search", "SpanBERT", "NLP"],
   },
   {
     slug: "text-to-image-gans",

@@ -20,7 +20,7 @@ export default function NetworkCanvas() {
     let nodes: Node[] = [];
     let packets: Packet[] = [];
     const mouse = { x: -9999, y: -9999 };
-    let colors = { a: ["#ffb454", "#ff6b8b", "#8b7cff"], line: "#9aa0ad" };
+    let colors = { a: ["#5eead4", "#f472b6", "#a78bfa"], line: "#9aa0ad" };
     const LINK = 140;
 
     const recolor = () => {

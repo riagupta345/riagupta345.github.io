@@ -75,7 +75,14 @@ export default function Layout() {
         </div>
       </header>
 
-      <AnimatePresence mode="wait" onExitComplete={() => window.scrollTo({ top: 0 })}>
+      <AnimatePresence
+        mode="wait"
+        onExitComplete={() => {
+          const target = window.location.hash && document.querySelector(window.location.hash);
+          if (target) target.scrollIntoView();
+          else window.scrollTo({ top: 0 });
+        }}
+      >
         <motion.main
           key={location.pathname}
           initial={{ opacity: 0, y: 12 }}

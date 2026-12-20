@@ -2,21 +2,21 @@ import type { Profile } from "./types";
 
 export const profile: Profile = {
   name: "Ria Gupta",
-  location: "New York, NY",
+  location: "New York · open to the SF Bay Area",
   headline: "Software Engineer @ Bloomberg",
   roles: [
-    "backend engineer",
+    "backend software engineer",
     "distributed-systems builder",
     "latency hunter",
-    "ML nerd at heart",
-    "mentor & de facto team lead",
+    "builder who loves mentoring & leading teams",
+    "software engineer with an ML background",
   ],
   tagline:
     "I build multi-tenant distributed systems, real-time streaming pipelines and low-latency services in C++, Python & Java. Currently delivering risk data to institutional clients at Bloomberg.",
   about: [
     "I'm a backend software engineer with 6 years of experience building large-scale systems, from real-time voice platforms serving millions of users at Samsung Research to client-facing risk reporting at Bloomberg.",
-    "At Bloomberg I own the Reporting & Bloomberg Query Language risk-data workflows. I re-architected a reporting product onto a new platform, designed multi-tenant isolation for a shared query service, and drove performance and capacity work that cut resource usage and data-retrieval latency.",
-    "Earlier, on Samsung's Bixby Platform team, I worked where cloud meets ML: models and distributed real-time services under heavy load. I hold an M.S. in Computer Science (Machine Learning) from Columbia. I care about strong testing, clean migrations and mentoring engineers.",
+    "At Bloomberg I own the Reporting & Bloomberg Query Language risk-data workflows. I re-architected a reporting product onto a new platform, designed multi-tenant isolation for a shared query service, drove capacity optimizations that cut resource usage, and redesigned C++ data retrieval to cut latency by 91–99%.",
+    "Earlier, on Samsung's Bixby Platform team, I worked at the intersection of cloud and ML, where models and distributed real-time services ran together under heavy load. I hold an M.S. in Computer Science (Machine Learning) from Columbia. I care about strong testing, clean migrations and mentoring engineers.",
   ],
   emails: ["rg3387@columbia.edu", "riagupta345@gmail.com"],
   links: {
@@ -29,21 +29,37 @@ export const profile: Profile = {
     { value: 6, suffix: "+ yrs", label: "building backend systems" },
     { value: 300, suffix: "K/day", label: "requests through a service I re-architected" },
     { value: 35, suffix: "M+/day", label: "Redis updates in pipelines I integrated" },
-    { value: 99, suffix: "%", prefix: "≤", label: "latency cut in C++ data retrieval" },
+    { value: 99, suffix: "%", prefix: "91–", label: "latency cut by redesigning C++ data retrieval" },
     { value: 1650, suffix: "", prefix: "~", label: "firms served by my pipelines" },
-    { value: 36, suffix: "%", prefix: "~", label: "KTLO toil removed as backup lead" },
+    { value: 36, suffix: "%", prefix: "~", label: "KTLO toil cut on my team" },
   ],
 
   skills: {
-    "Languages & Frameworks": ["C++", "Python", "Java", "TypeScript", "JavaScript", "React", "Node.js", "Flask", "SQL", "REST", "TensorFlow", "BDD"],
-    "Data & Streaming": ["Kafka", "Redis", "Avro", "Apache Druid", "PostgreSQL", "MySQL", "MongoDB", "ElasticSearch", "Neo4j"],
-    "Cloud & Infra": ["AWS", "GCP", "Docker", "Kubernetes", "Helm", "Linux", "HAProxy", "Jenkins", "CircleCI"],
-    Observability: ["Prometheus", "FluentD", "ELK Stack", "Sumo Logic"],
+    "Languages & Frameworks": [
+      { name: "C++", icon: "cplusplus.svg" }, { name: "Python", icon: "python.svg" }, { name: "Java", icon: "java.svg" },
+      { name: "TypeScript", icon: "typescript.svg" }, { name: "JavaScript", icon: "javascript.svg" }, { name: "React", icon: "react.svg" },
+      { name: "Node.js", icon: "nodejs.svg" }, { name: "Flask", icon: "flask.svg" }, { name: "TensorFlow", icon: "tensorflow.svg" },
+      { name: "SQL", icon: "sql.svg" }, { name: "REST APIs", icon: "rest.svg" }, { name: "BDD", icon: "bdd.svg" },
+    ],
+    "Data & Streaming": [
+      { name: "Kafka", icon: "apachekafka.svg" }, { name: "Redis", icon: "redis.svg" }, { name: "Avro", icon: "avro.svg" },
+      { name: "Apache Druid", icon: "apachedruid.svg" }, { name: "PostgreSQL", icon: "postgresql.svg" }, { name: "MySQL", icon: "mysql.svg" },
+      { name: "MongoDB", icon: "mongodb.svg" }, { name: "Elasticsearch", icon: "elasticsearch.svg" }, { name: "Neo4j", icon: "neo4j.svg" },
+    ],
+    "Cloud & Infra": [
+      { name: "AWS", icon: "amazonwebservices.svg" }, { name: "GCP", icon: "googlecloud.svg" }, { name: "Docker", icon: "docker.svg" },
+      { name: "Kubernetes", icon: "kubernetes.svg" }, { name: "Helm", icon: "helm.svg" }, { name: "Linux", icon: "linux.png" },
+      { name: "Jenkins", icon: "jenkins.svg" }, { name: "CircleCI", icon: "circleci.svg" }, { name: "HAProxy" },
+    ],
+    Observability: [
+      { name: "Prometheus", icon: "prometheus.svg" }, { name: "ELK Stack", icon: "elasticsearch.svg" }, { name: "FluentD" }, { name: "Sumo Logic" },
+    ],
   },
 
   education: [
     {
       school: "Columbia University",
+      logo: "columbia.png",
       degree: "M.S. Computer Science · Machine Learning",
       dates: "Sep 2021 – Dec 2022",
       detail: "GPA 4.09 / 4.00",
@@ -51,6 +67,7 @@ export const profile: Profile = {
     },
     {
       school: "Delhi Technological University",
+      logo: "dtu.png",
       degree: "B.Tech Software Engineering",
       dates: "Aug 2015 – May 2019",
       detail: "GPA 9.24 / 10 · Top 5%",
@@ -79,8 +96,9 @@ export const profile: Profile = {
   ],
 
   offTheClock: [
-    { title: "Food critic (unofficial)", text: "Eating my way through New York and reviewing every bite, honestly." },
+    { title: "Food critic (unofficial)", text: "Trying new places and reviewing every bite, honestly and in detail." },
     { title: "Baker", text: "Weekend experiments in the oven, with varying degrees of success." },
-    { title: "Traveller", text: "Exploring new cities, one neighbourhood and one meal at a time." },
+    { title: "Explorer", text: "Discovering new cities, one neighbourhood and one meal at a time." },
+    { title: "Trip planner for friends", text: "Detailed itineraries, plus research to find the cheapest flights and hotels." },
   ],
 };

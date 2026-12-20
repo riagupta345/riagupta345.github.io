@@ -29,6 +29,17 @@ export default function ProjectDetail() {
           </div>
           <h1>{p.title}</h1>
           <p className="pd-short">{p.short}</p>
+          {p.collaborators && (
+            <p className="pd-collab">
+              Built together with{" "}
+              {p.collaborators.map((c, i) => (
+                <span key={c.url}>
+                  {i > 0 && ", "}
+                  <a href={c.url} target="_blank" rel="noopener noreferrer">{c.name}</a>
+                </span>
+              ))}
+            </p>
+          )}
           {p.repo ? (
             <a className="btn" href={p.repo} target="_blank" rel="noopener noreferrer">
               <GitHubIcon size={16} /> View code on GitHub
