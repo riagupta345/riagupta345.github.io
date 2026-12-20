@@ -85,14 +85,9 @@ export default function Home() {
         <StatGrid stats={profile.stats} />
       </section>
 
-      <section className="section" id="skills">
-        <SectionHead kicker="Toolbox" title="What I work with." />
-        <Toolbox />
-      </section>
-
       <section className="section">
         <SectionHead kicker="Experience" title="Where I've worked." />
-        <div className="xp-list">
+        <div className="xp-list xp-timeline">
           {experience.map((j, i) => (
             <Reveal key={j.id} delay={i * 0.05}>
               <Link to="/experience" state={{ job: j.id }} className="xp-row" style={{ ["--c" as string]: j.color }}>
@@ -107,6 +102,11 @@ export default function Home() {
             </Reveal>
           ))}
         </div>
+      </section>
+
+      <section className="section" id="skills">
+        <SectionHead kicker="Toolbox" title="What I work with." />
+        <Toolbox />
       </section>
 
       <section className="section">

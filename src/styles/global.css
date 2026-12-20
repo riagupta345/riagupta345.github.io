@@ -648,3 +648,15 @@ kbd {
 @media (prefers-reduced-motion: reduce) { .map-leg { animation: none; } }
 
 .skills-links { margin-top: 28px; }
+
+/* home: experience as a simple vertical timeline */
+.xp-timeline { position: relative; padding-left: 30px; gap: 8px; }
+.xp-timeline::before { content: ""; position: absolute; left: 8px; top: 26px; bottom: 26px; width: 2px; background: linear-gradient(var(--a3), var(--line)); border-radius: 1px; }
+.xp-timeline .xp-row { position: relative; background: transparent; border-color: transparent; }
+.xp-timeline .xp-row:hover { background: var(--card); border-color: var(--line); transform: translateX(4px); }
+.xp-timeline .xp-row::before {
+  content: ""; position: absolute; left: -28px; top: 50%; width: 12px; height: 12px; margin-top: -6px; border-radius: 50%;
+  background: var(--bg); border: 2px solid var(--muted); transition: border-color 0.2s, background 0.2s;
+}
+.xp-timeline > :first-child .xp-row::before { background: var(--a3); border-color: var(--a3); box-shadow: 0 0 0 4px color-mix(in srgb, var(--a3) 22%, transparent); }
+.xp-timeline .xp-row:hover::before { border-color: var(--c); }
