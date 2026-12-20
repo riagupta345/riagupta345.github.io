@@ -23,8 +23,8 @@ function FrozenOutlet() {
 const NAV = [
   { to: "/", label: "Home", end: true, icon: "home" },
   { to: "/experience", label: "Experience", icon: "work" },
-  { to: "/projects", label: "Projects", icon: "code" },
   { to: "/skills", label: "Skills", icon: "layers" },
+  { to: "/projects", label: "Projects", icon: "code" },
   { to: "/about", label: "About", icon: "user" },
 ];
 

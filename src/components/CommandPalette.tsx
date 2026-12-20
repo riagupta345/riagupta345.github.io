@@ -29,8 +29,8 @@ export default function CommandPalette({ open, setOpen }: { open: boolean; setOp
     return [
       { id: "home", label: "Home", group: "Pages", run: go("/") },
       { id: "exp", label: "Experience", group: "Pages", run: go("/experience") },
-      { id: "proj", label: "Projects", group: "Pages", run: go("/projects") },
       { id: "skills", label: "Skills", group: "Pages", run: go("/skills") },
+      { id: "proj", label: "Projects", group: "Pages", run: go("/projects") },
       { id: "about", label: "About", group: "Pages", run: go("/about") },
       ...projects.map((p) => ({ id: p.slug, label: p.title, group: "Projects", hint: p.dates, run: go(`/projects/${p.slug}`) })),
       { id: "theme", label: "Toggle light / dark theme", group: "Actions", run: () => setTheme(getTheme() === "dark" ? "light" : "dark") },
