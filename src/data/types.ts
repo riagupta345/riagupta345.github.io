@@ -1,0 +1,80 @@
+export type ArtKind = "prune" | "search" | "photo" | "chat" | "gan" | "caption" | "pathology";
+export type ProjectCategory = "ml" | "nlp" | "cloud";
+
+export interface Stat {
+  value: number;
+  suffix: string;
+  prefix?: string;
+  label: string;
+}
+
+export interface BulletGroup {
+  title?: string;
+  bullets: string[];
+}
+
+export interface Job {
+  id: string;
+  company: string;
+  color: string;
+  logo: string;
+  role: string;
+  dates: string;
+  location: string;
+  summary: string;
+  groups?: BulletGroup[];
+  tags: string[];
+}
+
+export interface Project {
+  slug: string;
+  title: string;
+  short: string;
+  dates: string;
+  context?: string;
+  category: ProjectCategory;
+  art: ArtKind;
+  repo?: string;
+  highlights: { value: string; label: string }[];
+  bullets: string[];
+  stack: string[];
+  featured?: boolean;
+}
+
+export interface ArchiveRepo {
+  name: string;
+  description: string;
+  url: string;
+}
+
+export interface Education {
+  school: string;
+  degree: string;
+  dates: string;
+  detail: string;
+  courses: string;
+}
+
+export interface Honor {
+  title: string;
+  text?: string;
+  link?: string;
+}
+
+export interface Profile {
+  name: string;
+  location: string;
+  headline: string;
+  roles: string[];
+  tagline: string;
+  about: string[];
+  emails: string[];
+  links: { linkedin: string; github: string; resume: string };
+  stats: Stat[];
+  skills: Record<string, string[]>;
+  education: Education[];
+  honors: Honor[];
+  certifications: string[];
+  languages: { name: string; level: string; pct: number }[];
+  offTheClock: { title: string; text: string }[];
+}

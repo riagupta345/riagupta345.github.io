@@ -1,0 +1,315 @@
+import { forwardRef, useEffect, useImperativeHandle, useRef, useState, type ReactNode } from "react";
+import { useNavigate } from "react-router-dom";
+import { profile } from "../data/profile";
+import { experience } from "../data/experience";
+import { projects } from "../data/projects";
+import { prefersReducedMotion, getTheme, setTheme } from "../hooks/hooks";
+
+type Line = { id: number; node: ReactNode; cls?: string };
+export type TerminalHandle = { focus: () => void };
+
+const Prompt = () => (
+  <span className="prompt">
+    ➜ <span className="cwd">~</span>
+  </span>
+);
+
+const ROUTES: Record<string, string> = {
+  home: "/",
+  experience: "/experience",
+  projects: "/projects",
+  about: "/about",
+};
+
+const Terminal = forwardRef<TerminalHandle>(function Terminal(_, ref) {
+  const [lines, setLines] = useState<Line[]>([]);
+  const [input, setInput] = useState("");
+  const [focused, setFocused] = useState(false);
+  const inputRef = useRef<HTMLInputElement>(null);
+  const bodyRef = useRef<HTMLDivElement>(null);
+  const hist = useRef<string[]>([]);
+  const hi = useRef(0);
+  const nextId = useRef(0);
+  const navigate = useNavigate();
+
+  useImperativeHandle(ref, () => ({ focus: () => inputRef.current?.focus({ preventScroll: true }) }));
+
+  const print = (node: ReactNode, cls?: string) =>
+    setLines((l) => [...l, { id: nextId.current++, node, cls }]);
+
+  useEffect(() => {
+    bodyRef.current?.scrollTo({ top: bodyRef.current.scrollHeight });
+  }, [lines]);
+
+  const commands: Record<string, (...args: string[]) => void> = {
+    help: () =>
+      print(
+        <>
+          <span className="t-acc">available commands</span>
+          {[
+            ["whoami", "who is ria?"],
+            ["experience", "where I've worked"],
+            ["projects", "things I've built"],
+            ["open <n>", "open project n"],
+            ["skills", "my toolbox"],
+            ["education", "degrees & GPA"],
+            ["stats", "numbers I'm proud of"],
+            ["contact", "get in touch"],
+            ["resume", "view my résumé"],
+            ["cd <page>", "go to home | experience | projects | about"],
+            ["theme", "toggle light / dark"],
+            ["clear", "clear the screen"],
+          ].map(([c, d]) => (
+            <div key={c}>
+              {"  "}
+              <span className="t-pink">{c.padEnd(12)}</span> {d}
+            </div>
+          ))}
+        </>
+      ),
+    whoami: () =>
+      print(
+        <>
+          <span className="t-acc">Ria Gupta</span>: backend engineer @ Bloomberg, NYC.{"\n"}6 yrs of distributed systems,
+          streaming pipelines & low-latency services.{"\n"}M.S. CS (ML) @ Columbia · ex-Salesforce · ex-Samsung Research.
+        </>
+      ),
+    experience: () =>
+      experience.forEach((j) =>
+        print(
+          <>
+            <span className="t-acc">{j.company.padEnd(20)}</span>
+            <span className="t-mut">{j.dates}</span>
+            {"\n  "}
+            {j.role}
+          </>
+        )
+      ),
+    projects: () => {
+      projects.forEach((p, i) =>
+        print(
+          <>
+            <span className="t-vio">[{i + 1}]</span> {p.title} <span className="t-mut">({p.dates})</span>
+          </>
+        )
+      );
+      print(<span className="t-mut">tip: open 1</span>);
+    },
+    open: (n) => {
+      const p = projects[Number(n) - 1];
+      if (!p) return print(<span className="t-mut">usage: open 1–{projects.length}</span>);
+      print(<span className="t-mut">→ opening {p.slug}</span>);
+      navigate(`/projects/${p.slug}`);
+    },
+    skills: () =>
+      Object.entries(profile.skills).forEach(([g, l]) =>
+        print(
+          <>
+            <span className="t-pink">{g}</span>
+            {"\n  "}
+            {l.join(" · ")}
+          </>
+        )
+      ),
+    education: () =>
+      profile.education.forEach((e) =>
+        print(
+          <>
+            <span className="t-acc">{e.school}</span>
+            {"\n  "}
+            {e.degree} · <span className="t-grn">{e.detail}</span>
+          </>
+        )
+      ),
+    stats: () =>
+      profile.stats.forEach((s) =>
+        print(
+          <>
+            {"  "}
+            <span className="t-grn">{(s.prefix || "") + s.value.toLocaleString() + s.suffix}</span> {s.label}
+          </>
+        )
+      ),
+    contact: () =>
+      print(
+        <>
+          {profile.emails.map((e) => (
+            <div key={e}>
+              email{"     "}
+              <a className="t-link" href={`mailto:${e}`}>{e}</a>
+            </div>
+          ))}
+          <div>
+            linkedin{"  "}
+            <a className="t-link" href={profile.links.linkedin} target="_blank" rel="noopener noreferrer">
+              linkedin.com/in/ria-gupta
+            </a>
+          </div>
+          <div>
+            github{"    "}
+            <a className="t-link" href={profile.links.github} target="_blank" rel="noopener noreferrer">
+              github.com/riagupta345
+            </a>
+          </div>
+        </>
+      ),
+    resume: () => {
+      print(<span className="t-mut">opening résumé…</span>);
+      window.open(profile.links.resume, "_blank", "noopener");
+    },
+    cd: (page = "home") => {
+      const to = ROUTES[page.replace(/^\/|\/$/g, "") || "home"];
+      if (!to) return print(<span className="t-mut">cd: no such page: {page}</span>);
+      navigate(to);
+    },
+    theme: () => {
+      setTheme(getTheme() === "dark" ? "light" : "dark");
+      print(<span className="t-mut">theme → {getTheme()}</span>);
+    },
+    ls: () =>
+      print(
+        <>
+          <span className="t-vio">experience/</span> <span className="t-vio">projects/</span>{" "}
+          <span className="t-vio">about/</span> resume.pdf secrets.txt
+        </>
+      ),
+    cat: (f) =>
+      f === "secrets.txt"
+        ? print(<span className="t-acc">🍰 will debug your p90 latency in exchange for a good croissant.</span>)
+        : print(<span className="t-mut">cat: {f || ""}: try 'cat secrets.txt'</span>),
+    sudo: (...a) =>
+      print(
+        a.join(" ").includes("hire") ? (
+          <>
+            <span className="t-grn">✓ permission granted.</span> Ping me:{" "}
+            <a className="t-link" href={`mailto:${profile.emails[1]}`}>{profile.emails[1]}</a>
+          </>
+        ) : (
+          "nice try 😄 (hint: sudo hire ria)"
+        )
+      ),
+    clear: () => setLines([]),
+    exit: () => print(<span className="t-mut">there is no escape. but you can scroll ↓</span>),
+    date: () => print(<span className="t-mut">{new Date().toString()}</span>),
+    echo: (...a) => print(a.join(" ")),
+  };
+
+  const run = (raw: string) => {
+    const line = raw.trim();
+    print(
+      <>
+        <Prompt /> <span className="t-cmd">{line}</span>
+      </>
+    );
+    if (!line) return;
+    hist.current.push(line);
+    hi.current = hist.current.length;
+    const [cmd, ...args] = line.split(/\s+/);
+    const fn = commands[cmd.toLowerCase()];
+    if (fn) fn(...args);
+    else
+      print(
+        <span className="t-mut">
+          zsh: command not found: {cmd}. Type <span className="t-pink">help</span>
+        </span>
+      );
+  };
+
+  // Boot: auto-type a couple of commands
+  useEffect(() => {
+    let cancelled = false;
+    const sleep = (ms: number) => new Promise((r) => setTimeout(r, ms));
+    (async () => {
+      print(<span className="t-mut">Last login: {new Date().toDateString()} on ttys001</span>);
+      for (const c of ["whoami", "ls"]) {
+        await sleep(prefersReducedMotion() ? 0 : 600);
+        if (cancelled || document.activeElement === inputRef.current) break;
+        if (!prefersReducedMotion())
+          for (let i = 1; i <= c.length; i++) {
+            if (cancelled) return;
+            setInput(c.slice(0, i));
+            await sleep(70);
+          }
+        if (cancelled) return;
+        setInput("");
+        run(c);
+      }
+      if (!cancelled)
+        print(
+          <>
+            {"\n"}
+            <span className="t-mut">Type</span> <span className="t-pink">help</span>{" "}
+            <span className="t-mut">to explore, or just scroll ↓</span>
+          </>
+        );
+    })();
+    return () => {
+      cancelled = true;
+      setLines([]);
+    };
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+
+  const onKey = (e: React.KeyboardEvent<HTMLInputElement>) => {
+    if (e.key === "Enter") {
+      run(input);
+      setInput("");
+    } else if (e.key === "ArrowUp") {
+      e.preventDefault();
+      if (hi.current > 0) setInput(hist.current[--hi.current]);
+    } else if (e.key === "ArrowDown") {
+      if (hi.current < hist.current.length - 1) setInput(hist.current[++hi.current]);
+      else {
+        hi.current = hist.current.length;
+        setInput("");
+      }
+    } else if (e.key === "Tab") {
+      e.preventDefault();
+      const m = Object.keys(commands).filter((k) => k.startsWith(input));
+      if (m.length === 1) setInput(m[0]);
+    }
+  };
+
+  return (
+    <div className={`terminal ${focused ? "focused" : ""}`}>
+      <div className="term-bar">
+        <span className="dot r" />
+        <span className="dot y" />
+        <span className="dot g" />
+        <span className="term-title">ria@nyc: ~ (zsh)</span>
+      </div>
+      <div
+        className="term-body"
+        ref={bodyRef}
+        onClick={() => {
+          if (!window.getSelection()?.toString()) inputRef.current?.focus({ preventScroll: true });
+        }}
+      >
+        {lines.map((l) => (
+          <div key={l.id} className={`line ${l.cls || ""}`}>
+            {l.node}
+          </div>
+        ))}
+        <div className="term-input-line">
+          <Prompt />
+          <input
+            ref={inputRef}
+            value={input}
+            onChange={(e) => setInput(e.target.value)}
+            onKeyDown={onKey}
+            onFocus={() => setFocused(true)}
+            onBlur={() => setFocused(false)}
+            autoComplete="off"
+            spellCheck={false}
+            aria-label="Terminal input"
+          />
+        </div>
+      </div>
+      <div className="term-hint">
+        Try typing <code>help</code>
+      </div>
+    </div>
+  );
+});
+
+export default Terminal;
