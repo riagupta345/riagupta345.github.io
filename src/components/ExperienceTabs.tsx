@@ -1,6 +1,7 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
+import { useMediaQuery } from "../hooks/hooks";
 import { experience } from "../data/experience";
 import TenancyDiagram from "./TenancyDiagram";
 import { Emph, Reveal } from "./ui";
@@ -24,6 +25,93 @@ export const Logo = ({ src, alt, className = "" }: { src: string; alt: string; c
   </span>
 );
 
+type Job = (typeof experience)[number];
+
+/** Summary, bullet groups and tags for one job (shared by the desktop panel and the phone timeline). */
+function JobBody({ job }: { job: Job }) {
+  return (
+    <>
+      <p className="job-summary">{job.summary}</p>
+      {job.groups?.map((g, gi) => (
+        <div className="job-group" key={gi}>
+          {g.title && <h4>{g.title}</h4>}
+          <ul>
+            {g.bullets.map((b) => (
+              <li key={b}>
+                <Emph text={b} />
+              </li>
+            ))}
+          </ul>
+          {job.id === "bloomberg" && g.title === "Bloomberg Query Language" && <TenancyDiagram />}
+        </div>
+      ))}
+      <div className="tags xp-tags">
+        {job.tags.map((t) => (
+          <span className="tag" key={t}>{t}</span>
+        ))}
+      </div>
+    </>
+  );
+}
+
+/** Phones: a vertical timeline; tapping a job expands its details right under it. */
+function MobileTimeline({ initial }: { initial: string }) {
+  const [open, setOpen] = useState<string | null>(initial);
+  const rows = useRef<Record<string, HTMLButtonElement | null>>({});
+  const toggle = (id: string) => {
+    const next = open === id ? null : id;
+    setOpen(next);
+    // After the previous entry collapses, bring the tapped one to the top if it moved off-screen.
+    if (next)
+      setTimeout(() => {
+        const el = rows.current[id];
+        if (el && el.getBoundingClientRect().top < 70) el.scrollIntoView({ behavior: "smooth", block: "start" });
+      }, 320);
+  };
+  return (
+    <div className="xp-list xp-timeline xp-home xp-mobile">
+      {experience.map((j) => {
+        const isOpen = open === j.id;
+        return (
+          <div key={j.id} style={{ ["--c" as string]: j.color }}>
+            <button
+              ref={(el) => (rows.current[j.id] = el)}
+              className={`xp-row ${isOpen ? "lit" : ""}`}
+              aria-expanded={isOpen}
+              aria-controls={`acc-${j.id}`}
+              onClick={() => toggle(j.id)}
+            >
+              <Logo src={j.logo} alt={j.company} />
+              <span className="xp-row-main">
+                <span className="xp-row-co">{j.company}</span>
+                <span className="xp-row-role">{j.role}</span>
+              </span>
+              <span className="xp-row-dates">{j.dates} · {j.location}</span>
+              <span className={`xp-row-arrow xp-chev ${isOpen ? "open" : ""}`} aria-hidden="true">⌄</span>
+            </button>
+            <AnimatePresence initial={false}>
+              {isOpen && (
+                <motion.div
+                  id={`acc-${j.id}`}
+                  className="xp-acc"
+                  initial={{ height: 0, opacity: 0 }}
+                  animate={{ height: "auto", opacity: 1 }}
+                  exit={{ height: 0, opacity: 0 }}
+                  transition={{ duration: 0.28 }}
+                >
+                  <div className="xp-acc-inner">
+                    <JobBody job={j} />
+                  </div>
+                </motion.div>
+              )}
+            </AnimatePresence>
+          </div>
+        );
+      })}
+    </div>
+  );
+}
+
 /**
  * Company list on the left (a scrollable row on phones), details for the
  * selected job on the right. Arrow keys move between companies.
@@ -34,6 +122,7 @@ export default function ExperienceTabs() {
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const job = experience.find((j) => j.id === active)!;
   const idx = experience.indexOf(job);
+  const phone = useMediaQuery("(max-width: 760px)");
 
   const onKey = (e: React.KeyboardEvent) => {
     const d = e.key === "ArrowDown" || e.key === "ArrowRight" ? 1 : e.key === "ArrowUp" || e.key === "ArrowLeft" ? -1 : 0;
@@ -43,6 +132,8 @@ export default function ExperienceTabs() {
     setActive(experience[next].id);
     tabs.current[next]?.focus();
   };
+
+  if (phone) return <MobileTimeline initial={active} />;
 
   return (
     <>
@@ -121,25 +212,7 @@ export default function ExperienceTabs() {
                   </div>
                 </div>
               </div>
-              <p className="job-summary">{job.summary}</p>
-              {job.groups?.map((g, gi) => (
-                <div className="job-group" key={gi}>
-                  {g.title && <h4>{g.title}</h4>}
-                  <ul>
-                    {g.bullets.map((b) => (
-                      <li key={b}>
-                        <Emph text={b} />
-                      </li>
-                    ))}
-                  </ul>
-                  {job.id === "bloomberg" && g.title === "Bloomberg Query Language" && <TenancyDiagram />}
-                </div>
-              ))}
-              <div className="tags xp-tags">
-                {job.tags.map((t) => (
-                  <span className="tag" key={t}>{t}</span>
-                ))}
-              </div>
+              <JobBody job={job} />
             </motion.div>
           </AnimatePresence>
         </div>

@@ -579,9 +579,14 @@ kbd {
   .about-grid { grid-template-columns: minmax(0, 1fr); gap: 40px; }
   .project-grid, .honors, .stats, .now-grid, .off-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .xp { grid-template-columns: minmax(0, 1fr); gap: 16px; }
-  .xp-tabs { position: static; flex-direction: row; overflow-x: auto; scroll-snap-type: x mandatory; padding-bottom: 4px; scrollbar-width: thin; }
-  .xp-tab { flex: none; scroll-snap-align: start; }
-  .xp-indicator { left: 12px; right: 12px; top: auto; bottom: -1px; width: auto; height: 3px; }
+  /* every company stays visible: a wrapping grid instead of a sideways-scrolling row */
+  .xp-tabs { position: static; display: grid; grid-template-columns: repeat(auto-fill, minmax(165px, 1fr)); gap: 8px; }
+  .xp-tab { border: 1px solid var(--line); background: var(--card); padding: 8px 10px; gap: 10px; }
+  .xp-tab .logo-tile.sm { width: 40px; height: 28px; padding: 4px; }
+  .xp-tab-name { font-size: 0.88rem; }
+  .xp-tab-dates { font-size: 0.68rem; }
+  .xp-tab.on { border-color: var(--c); box-shadow: 0 0 0 1px var(--c); }
+  .xp-indicator { display: none; }
   .xp-panel-wrap { min-height: 0; }
   .kbar-btn span, .kbar-btn kbd { display: none; }
   .kbar-btn { width: 38px; padding: 0; justify-content: center; }
@@ -682,3 +687,16 @@ kbd {
 
 .t-short { display: none; }
 @media (max-width: 560px) { .t-long { display: none; } .t-short { display: inline; } }
+@media (max-width: 560px) {
+  .xp-tabs { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .xp-tab { min-height: 48px; }
+  .xp-tab-dates { display: none; }
+}
+
+/* Experience page on phones: vertical timeline with expandable entries */
+.xp-mobile .xp-row { width: 100%; text-align: left; font: inherit; color: inherit; cursor: pointer; scroll-margin-top: 80px; }
+.xp-chev { font-size: 1.2rem; line-height: 1; transition: transform 0.25s; }
+.xp-chev.open { transform: rotate(180deg); }
+.xp-acc { overflow: hidden; }
+.xp-acc-inner { padding: 6px 4px 18px 8px; }
+.xp-acc-inner .job-summary { margin-top: 4px; }

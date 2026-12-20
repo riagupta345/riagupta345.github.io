@@ -6,7 +6,7 @@ export default function Experience() {
     <>
       <section className="section page-top">
         <SectionHead kicker="Experience" title="Where I've worked.">
-          Six years across voice AI, observability and financial risk data. Pick a company, or click the timeline.
+          Six years across voice AI, observability and financial risk data. Pick a company to see the details.
         </SectionHead>
         <ExperienceTabs />
       </section>
