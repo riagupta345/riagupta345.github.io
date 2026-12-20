@@ -7,6 +7,12 @@ import { useScrollProgress, useTheme } from "../hooks/hooks";
 import CommandPalette from "./CommandPalette";
 import { MoonIcon, SearchIcon, SunIcon } from "./Icons";
 
+declare global {
+  interface Window {
+    goatcounter?: { count?: (o: { path: string }) => void };
+  }
+}
+
 /** Keeps the outlet a page was mounted with, so exit animations show the old page. */
 function FrozenOutlet() {
   const outlet = useOutlet();
@@ -27,6 +33,14 @@ export default function Layout() {
   const [menu, setMenu] = useState(false);
   const [palette, setPalette] = useState(false);
   const location = useLocation();
+
+  // Privacy-friendly page counts (GoatCounter: no cookies, no personal data). One count per route.
+  useEffect(() => {
+    const send = () => window.goatcounter?.count?.({ path: location.pathname });
+    if (window.goatcounter?.count) return void send();
+    const t = setTimeout(send, 2000);
+    return () => clearTimeout(t);
+  }, [location.pathname]);
 
   // Close the mobile menu on route change
   useEffect(() => setMenu(false), [location.pathname]);

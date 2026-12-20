@@ -132,9 +132,9 @@ export default function ExperienceTabs() {
                       </li>
                     ))}
                   </ul>
+                  {job.id === "bloomberg" && g.title === "Bloomberg Query Language" && <TenancyDiagram />}
                 </div>
               ))}
-              {job.id === "bloomberg" && <TenancyDiagram />}
               <div className="tags xp-tags">
                 {job.tags.map((t) => (
                   <span className="tag" key={t}>{t}</span>

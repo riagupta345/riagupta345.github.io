@@ -61,7 +61,7 @@ export const experience: Job[] = [
     company: "Salesforce",
     color: "#38bdf8",
     logo: "salesforce.svg",
-    short: "Salesforce",
+    short: "Salesforce (intern)",
     role: "Software Engineer Intern · Observability Realtime Analytics",
     dates: "May 2022 – Aug 2022",
     location: "San Francisco, CA",
