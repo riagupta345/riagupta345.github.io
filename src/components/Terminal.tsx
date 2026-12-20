@@ -241,7 +241,7 @@ const Terminal = forwardRef<TerminalHandle>(function Terminal(_, ref) {
         print(
           <>
             {"\n"}
-            <span className="t-mut">This terminal is live: type a command below, or tap one ↓</span>
+            <span className="t-mut">Type a command, or tap one below ↓</span>
           </>
         );
     })();
