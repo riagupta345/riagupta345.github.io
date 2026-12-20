@@ -55,11 +55,11 @@ export const profile: Profile = {
     "Cloud & Infrastructure": [
       { name: "AWS", icon: "amazonwebservices.svg" }, { name: "GCP", icon: "googlecloud.svg" }, { name: "Docker", icon: "docker.svg" },
       { name: "Kubernetes", icon: "kubernetes.svg" }, { name: "Helm", icon: "helm.svg" }, { name: "Linux", icon: "linux.png" },
-      { name: "HAProxy" },
+      { name: "HAProxy", icon: "haproxy.png" },
     ],
     "CI/CD & Observability": [
       { name: "Jenkins", icon: "jenkins.svg" }, { name: "CircleCI", icon: "circleci.svg" }, { name: "Prometheus", icon: "prometheus.svg" },
-      { name: "ELK Stack", icon: "elasticsearch.svg" }, { name: "FluentD" }, { name: "Sumo Logic" },
+      { name: "ELK Stack", icon: "elasticsearch.svg" }, { name: "FluentD", icon: "fluentd.svg" }, { name: "Sumo Logic", icon: "sumologic.svg" },
     ],
   },
 

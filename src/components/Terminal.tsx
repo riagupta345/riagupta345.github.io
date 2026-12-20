@@ -183,7 +183,22 @@ const Terminal = forwardRef<TerminalHandle>(function Terminal(_, ref) {
         : f === "resume.pdf"
           ? commands.resume()
           : print(<span className="t-mut">cat: {f || ""}: no such file. try 'cat fun-fact.txt'</span>),
+    rm: (...a) => {
+      const nuke = a.some((x) => /^-\w*[rf]/.test(x)) || a.some((x) => x === "*" || x === "/");
+      print(
+        nuke ? (
+          <>
+            <span className="t-red">rm: permission denied.</span> this portfolio is in prod and has 99.99% uptime to protect.
+            <br />
+            <span className="t-mut">incident report filed. on-call (me) has been paged 📟. try 'help' instead.</span>
+          </>
+        ) : (
+          <span className="t-mut">rm: {a.join(" ") || "missing operand"}: nothing here is deletable. not even the bugs, I fixed those.</span>
+        )
+      );
+    },
     sudo: (...a) =>
+      a[0] === "rm" ? commands.rm(...a.slice(1)) :
       print(
         a.join(" ").includes("hire") ? (
           <>

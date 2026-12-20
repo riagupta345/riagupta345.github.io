@@ -219,7 +219,7 @@ kbd {
 .cwd { color: #60a5fa; }
 .term-input-line input { flex: 1; min-width: 0; background: transparent; border: none; outline: none; color: #fff; font: inherit; caret-color: var(--a2); }
 .t-cmd { color: #fff; } .t-acc { color: #7dd3fc; } .t-pink { color: #ff6b8b; } .t-vio { color: #a89bff; }
-.t-mut { color: #8a90a2; } .t-grn { color: #34d399; }
+.t-mut { color: #8a90a2; } .t-grn { color: #34d399; } .t-red { color: #f87171; }
 .t-link { color: #60a5fa; text-decoration: underline; }
 .term-input-line input::placeholder { color: #5e6475; }
 .term-suggest { display: flex; flex-wrap: wrap; align-items: center; gap: 6px; padding: 10px 14px; border-top: 1px solid #242835; background: #14171e; }
