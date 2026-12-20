@@ -32,7 +32,7 @@ export default function About() {
             <p className="about-links">
               <Link to="/experience">Experience →</Link>
               <Link to="/projects">Projects →</Link>
-              <Link to="/#skills">Skills →</Link>
+              <Link to="/skills">Skills →</Link>
             </p>
           </Reveal>
         </div>

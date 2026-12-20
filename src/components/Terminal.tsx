@@ -18,6 +18,7 @@ const ROUTES: Record<string, string> = {
   home: "/",
   experience: "/experience",
   projects: "/projects",
+  skills: "/skills",
   about: "/about",
 };
 
@@ -58,7 +59,7 @@ const Terminal = forwardRef<TerminalHandle>(function Terminal(_, ref) {
             ["stats", "numbers I'm proud of"],
             ["contact", "get in touch"],
             ["resume", "view my résumé"],
-            ["cd <page>", "go to home | experience | projects | about"],
+            ["cd <page>", "go to home | experience | projects | skills | about"],
             ["theme", "toggle light / dark"],
             ["clear", "clear the screen"],
           ].map(([c, d]) => (

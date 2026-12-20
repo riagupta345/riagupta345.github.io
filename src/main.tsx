@@ -9,6 +9,7 @@ import Experience from "./pages/Experience";
 import Projects from "./pages/Projects";
 import ProjectDetail from "./pages/ProjectDetail";
 import About from "./pages/About";
+import Skills from "./pages/Skills";
 import NotFound from "./pages/NotFound";
 import "./styles/global.css";
 
@@ -23,6 +24,7 @@ const router = createBrowserRouter([
       { path: "experience", element: <Experience /> },
       { path: "projects", element: <Projects /> },
       { path: "projects/:slug", element: <ProjectDetail /> },
+      { path: "skills", element: <Skills /> },
       { path: "about", element: <About /> },
       { path: "*", element: <NotFound /> },
     ],

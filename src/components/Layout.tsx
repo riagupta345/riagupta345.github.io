@@ -24,6 +24,7 @@ const NAV = [
   { to: "/", label: "Home", end: true },
   { to: "/experience", label: "Experience" },
   { to: "/projects", label: "Projects" },
+  { to: "/skills", label: "Skills" },
   { to: "/about", label: "About" },
 ];
 

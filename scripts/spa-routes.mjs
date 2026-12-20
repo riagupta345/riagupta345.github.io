@@ -5,7 +5,7 @@ import { copyFileSync, mkdirSync, readFileSync } from "node:fs";
 
 const src = readFileSync("src/data/projects.ts", "utf8");
 const slugs = [...src.matchAll(/slug:\s*"([^"]+)"/g)].map((m) => m[1]);
-const routes = ["experience", "projects", "about", ...slugs.map((s) => `projects/${s}`)];
+const routes = ["experience", "projects", "skills", "about", ...slugs.map((s) => `projects/${s}`)];
 
 for (const r of routes) {
   mkdirSync(`dist/${r}`, { recursive: true });

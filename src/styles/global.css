@@ -646,3 +646,5 @@ kbd {
 .map-leg { animation: mapDash 1.4s linear infinite; }
 @keyframes mapDash { to { stroke-dashoffset: -24; } }
 @media (prefers-reduced-motion: reduce) { .map-leg { animation: none; } }
+
+.skills-links { margin-top: 28px; }
