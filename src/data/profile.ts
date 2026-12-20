@@ -7,6 +7,7 @@ export const profile: Profile = {
   roles: [
     "backend software engineer",
     "distributed-systems builder",
+    "latency & scale optimizer",
     "builder who mentors & leads",
     "backend engineer with ML roots",
   ],

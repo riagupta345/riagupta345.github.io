@@ -171,9 +171,15 @@ const Terminal = forwardRef<TerminalHandle>(function Terminal(_, ref) {
       print(
         <>
           <span className="t-vio">experience/</span> <span className="t-vio">projects/</span>{" "}
-          <span className="t-vio">about/</span> resume.pdf
+          <span className="t-vio">about/</span> resume.pdf <span className="t-pink">not-actually-secrets.txt</span>
         </>
       ),
+    cat: (f) =>
+      f === "not-actually-secrets.txt"
+        ? print(<span className="t-acc">🥐 will optimize your p90 latency in exchange for a good croissant.</span>)
+        : f === "resume.pdf"
+          ? commands.resume()
+          : print(<span className="t-mut">cat: {f || ""}: no such file. try 'cat not-actually-secrets.txt'</span>),
     sudo: (...a) =>
       print(
         a.join(" ").includes("hire") ? (
