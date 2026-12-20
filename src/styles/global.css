@@ -452,13 +452,13 @@ kbd {
 .skill-list { display: flex; flex-wrap: wrap; gap: 8px; }
 .skill { padding: 7px 13px; border-radius: 10px; font-size: 0.88rem; background: var(--card2); border: 1px solid var(--line); }
 .marquee {
-  margin: 80px 0 0; overflow: hidden;
+  max-width: var(--maxw); margin: 80px auto 0; overflow: hidden;
   mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
   -webkit-mask-image: linear-gradient(90deg, transparent, #000 10%, #000 90%, transparent);
 }
 .marquee-track { display: flex; gap: 46px; width: max-content; animation: marquee 40s linear infinite; font-size: clamp(1.6rem, 3.6vw, 2.6rem); font-weight: 700; letter-spacing: -0.02em; }
-.marquee-track span { color: transparent; -webkit-text-stroke: 1px var(--muted); white-space: nowrap; transition: color 0.3s, -webkit-text-stroke-color 0.3s; }
-.marquee-track span:hover { color: var(--a3); -webkit-text-stroke-color: var(--a3); }
+.marquee-track span { color: transparent; -webkit-text-stroke: 1px var(--muted); white-space: nowrap; transition: color 0.7s ease, -webkit-text-stroke-color 0.7s ease; }
+.marquee-track span:hover { color: color-mix(in srgb, var(--a3) 35%, transparent); -webkit-text-stroke-color: var(--a3); }
 .marquee-track { align-items: center; }
 .marquee-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--a3); opacity: 0.5; flex: none; }
 @keyframes marquee { to { transform: translateX(-50%); } }
@@ -618,3 +618,31 @@ kbd {
   html { scroll-behavior: auto; }
   .heat { opacity: var(--hp); }
 }
+
+/* ───────────── Career map (About) ───────────── */
+.career-map { margin: 0; }
+.career-map svg { width: 100%; height: auto; display: block; overflow: visible; }
+.map-land circle { fill: color-mix(in srgb, var(--muted) 28%, transparent); }
+.map-leg { fill: none; stroke: var(--a3); stroke-width: 2; stroke-dasharray: 6 6; stroke-linecap: round; }
+.map-city circle { fill: var(--bg); stroke: var(--muted); stroke-width: 2.5; }
+.map-city.home circle { fill: var(--a3); stroke: var(--bg); }
+.map-city .map-pulse { fill: var(--a3); stroke: none; opacity: 0.35; transform-box: fill-box; transform-origin: center; animation: mapPulse 2.4s ease-out infinite; }
+@keyframes mapPulse { from { transform: scale(1); opacity: 0.45; } to { transform: scale(3); opacity: 0; } }
+.map-city text { font-family: var(--mono); font-size: 15px; fill: var(--text); paint-order: stroke; stroke: var(--bg); stroke-width: 4px; }
+.map-city.home text { font-weight: 700; }
+.career-map figcaption, .tenancy figcaption { color: var(--muted); margin-top: 14px; }
+
+/* ───────────── Tenancy diagram (Bloomberg panel) ───────────── */
+.tenancy { margin: 26px 0 6px; padding: 18px; border: 1px solid var(--line); border-radius: 14px; background: var(--card2); }
+.tenancy svg { width: 100%; height: auto; display: block; }
+.tn-wire { fill: none; stroke: var(--line); stroke-width: 2.5; }
+.tn-packet { fill: var(--c, var(--a3)); }
+.tn-box rect { fill: var(--card); stroke: var(--muted); stroke-width: 1.5; }
+.tn-box.busy rect { stroke: var(--c, var(--a3)); stroke-width: 2.5; }
+.tn-box text, .tn-label { font-family: var(--mono); font-size: 14px; fill: var(--text); text-anchor: middle; }
+.tn-label { fill: var(--muted); font-size: 12.5px; }
+.tenancy figcaption { font-size: 0.92rem; margin-top: 10px; }
+@media (prefers-reduced-motion: reduce) { .map-city .map-pulse { animation: none; } }
+.map-leg { animation: mapDash 1.4s linear infinite; }
+@keyframes mapDash { to { stroke-dashoffset: -24; } }
+@media (prefers-reduced-motion: reduce) { .map-leg { animation: none; } }

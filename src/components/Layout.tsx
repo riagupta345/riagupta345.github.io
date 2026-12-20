@@ -102,9 +102,6 @@ export default function Layout() {
           <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer">LinkedIn</a>
           <a href={profile.links.github} target="_blank" rel="noopener noreferrer">GitHub</a>
         </div>
-        <p>
-          Designed & built by Ria Gupta · {new Date().getFullYear()} · React + TypeScript + Vite, deployed with GitHub Actions
-        </p>
         <p className="footer-hint">
           psst: press <kbd>⌘</kbd> <kbd>K</kbd> to jump anywhere
         </p>

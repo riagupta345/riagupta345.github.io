@@ -2,6 +2,7 @@ import { AnimatePresence, motion } from "framer-motion";
 import { useRef, useState } from "react";
 import { useLocation } from "react-router-dom";
 import { experience } from "../data/experience";
+import TenancyDiagram from "./TenancyDiagram";
 import { Emph, Reveal } from "./ui";
 
 /* Career bar spans (fractional years). Clicking one selects that job. */
@@ -133,6 +134,7 @@ export default function ExperienceTabs() {
                   </ul>
                 </div>
               ))}
+              {job.id === "bloomberg" && <TenancyDiagram />}
               <div className="tags xp-tags">
                 {job.tags.map((t) => (
                   <span className="tag" key={t}>{t}</span>

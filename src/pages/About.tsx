@@ -1,5 +1,6 @@
 import { Link } from "react-router-dom";
 import { Logo } from "../components/ExperienceTabs";
+import CareerMap from "../components/CareerMap";
 import { ContactCard, Reveal, SectionHead } from "../components/ui";
 import { profile } from "../data/profile";
 
@@ -35,6 +36,13 @@ export default function About() {
             </p>
           </Reveal>
         </div>
+      </section>
+
+      <section className="section">
+        <SectionHead kicker="Career path" title="Where I've been." />
+        <Reveal>
+          <CareerMap />
+        </Reveal>
       </section>
 
       <section className="section">
