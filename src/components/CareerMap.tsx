@@ -39,11 +39,21 @@ const arc = (a: readonly number[], b: readonly number[], lift: number) => {
   return `M${x1},${y1} Q${(x1 + x2) / 2},${(y1 + y2) / 2 - len * lift} ${x2},${y2}`;
 };
 
+const WORK_CITIES = new Set<City>(Object.values(JOB_CITY));
+
 /** Dotted world map with the cities I've lived and worked in, drawn as a route. */
-export default function CareerMap({ compact = false, active = "nyc" }: { compact?: boolean; active?: City }) {
+export default function CareerMap({
+  active = "nyc",
+  caption = true,
+  onHover,
+}: {
+  active?: City;
+  caption?: boolean;
+  onHover?: (c: City | null) => void;
+}) {
   const dots = useMemo(() => DOTS.split(";").map((p) => p.split(",").map(Number)), []);
   return (
-    <figure className={`career-map ${compact ? "compact" : ""}`}>
+    <figure className="career-map">
       <svg viewBox={`0 0 ${MAP.w} ${MAP.h}`} role="img" aria-label="Map: Delhi, Bengaluru, New York, San Francisco, then back to New York">
         <g className="map-land">
           {dots.map(([x, y], i) => (
@@ -63,21 +73,26 @@ export default function CareerMap({ compact = false, active = "nyc" }: { compact
         ))}
         {(Object.keys(CITIES) as City[]).map((k) => {
           const c = CITIES[k];
-          const home = k === active;
+          const on = k === active;
+          const hoverable = onHover && WORK_CITIES.has(k);
           return (
-            <g key={k} className={`map-city ${home ? "home" : ""}`}>
-              {home && <circle className="map-pulse" cx={c.at[0]} cy={c.at[1]} r={compact ? 12 : 7} />}
-              <circle cx={c.at[0]} cy={c.at[1]} r={home ? (compact ? 11 : 6) : compact ? 7 : 4.5} />
-              {(!compact || home) && (
-                <text x={c.at[0] + (compact ? c.dx * 2 : c.dx)} y={c.at[1] + (compact ? c.dy * 1.8 : c.dy)} textAnchor={c.anchor}>
-                  {c.name}
-                </text>
-              )}
+            <g
+              key={k}
+              className={`map-city ${on ? "home" : ""} ${hoverable ? "hoverable" : ""}`}
+              onMouseEnter={hoverable ? () => onHover(k) : undefined}
+              onMouseLeave={hoverable ? () => onHover(null) : undefined}
+            >
+              {hoverable && <circle className="map-hit" cx={c.at[0]} cy={c.at[1]} r={22} />}
+              {on && <circle className="map-pulse" cx={c.at[0]} cy={c.at[1]} r={7} />}
+              <circle cx={c.at[0]} cy={c.at[1]} r={on ? 6.5 : 4.5} />
+              <text x={c.at[0] + c.dx} y={c.at[1] + c.dy} textAnchor={c.anchor}>
+                {c.name}
+              </text>
             </g>
           );
         })}
       </svg>
-      {!compact && <figcaption>Delhi → Bengaluru → New York, a summer in San Francisco, and back to New York.</figcaption>}
+      {caption && <figcaption>Delhi → Bengaluru → New York, a summer in San Francisco, and back to New York.</figcaption>}
     </figure>
   );
 }
