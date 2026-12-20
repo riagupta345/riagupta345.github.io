@@ -267,6 +267,7 @@ kbd {
 .logo-tile {
   flex: none; width: 76px; height: 52px; border-radius: 12px; background: #fff;
   border: 1px solid var(--line); display: grid; place-items: center; padding: 8px;
+  grid-template: 100% / 100%; /* definite cell, so the img's 100% height can't overflow */
 }
 .logo-tile img { width: 100%; height: 100%; object-fit: contain; object-position: center; display: block; }
 .logo-tile.sm { width: 52px; height: 36px; border-radius: 9px; padding: 5px; }
