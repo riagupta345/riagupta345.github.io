@@ -191,7 +191,9 @@ const Terminal = forwardRef<TerminalHandle>(function Terminal(_, ref) {
         ? print(<span className="t-acc">🍰 will cut your p90 latency for a slice of cake. chocolate gets you p99.</span>)
         : f === "resume.pdf"
           ? commands.resume()
-          : print(<span className="t-mut">cat: {f || ""}: no such file. try 'cat fun-fact.txt'</span>),
+          : ["experience", "projects", "about"].includes((f || "").replace(/\/$/, ""))
+            ? print(<span className="t-mut">cat: {f}: is a directory. try 'ls {f}'</span>)
+            : print(<span className="t-mut">cat: {f || ""}: no such file. try 'cat fun-fact.txt'</span>),
     rm: (...a) => {
       const nuke = a.some((x) => /^-\w*[rf]/.test(x)) || a.some((x) => x === "*" || x === "/");
       print(
@@ -362,8 +364,7 @@ const Terminal = forwardRef<TerminalHandle>(function Terminal(_, ref) {
       const DIRS = ["experience/", "projects/", "about/"];
       const pool =
         parts.length === 1 || (cmd === "sudo" && parts.length === 2) ? Object.keys(commands)
-        : ["cat", "rm", "less", "more", "head", "tail", "vim"].includes(cmd) ? FILES
-        : cmd === "ls" ? [...DIRS, ...FILES]
+        : ["ls", "cat", "rm", "less", "more", "head", "tail", "vim"].includes(cmd) ? [...DIRS, ...FILES]
         : cmd === "cd" ? Object.keys(ROUTES)
         : cmd === "open" ? projects.map((_, i) => String(i + 1))
         : cmd === "sudo" ? ["hire"]
