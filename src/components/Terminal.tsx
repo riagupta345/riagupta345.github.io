@@ -171,15 +171,15 @@ const Terminal = forwardRef<TerminalHandle>(function Terminal(_, ref) {
       print(
         <>
           <span className="t-vio">experience/</span> <span className="t-vio">projects/</span>{" "}
-          <span className="t-vio">about/</span> resume.pdf <span className="t-pink">easter-egg.txt</span>
+          <span className="t-vio">about/</span> resume.pdf <span className="t-pink">fun-fact.txt</span>
         </>
       ),
     cat: (f) =>
-      f === "easter-egg.txt"
+      f === "fun-fact.txt"
         ? print(<span className="t-acc">🥐 will optimize your p90 latency in exchange for a good croissant.</span>)
         : f === "resume.pdf"
           ? commands.resume()
-          : print(<span className="t-mut">cat: {f || ""}: no such file. try 'cat easter-egg.txt'</span>),
+          : print(<span className="t-mut">cat: {f || ""}: no such file. try 'cat fun-fact.txt'</span>),
     sudo: (...a) =>
       print(
         a.join(" ").includes("hire") ? (
