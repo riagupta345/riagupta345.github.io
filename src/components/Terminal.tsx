@@ -307,10 +307,11 @@ const Terminal = forwardRef<TerminalHandle>(function Terminal(_, ref) {
       // Complete the word under the cursor: a command first, then its argument.
       const parts = input.split(" ");
       const word = parts[parts.length - 1];
-      const cmd = parts[0].toLowerCase();
+      let cmd = parts[0].toLowerCase();
+      if (cmd === "sudo" && parts.length > 2) cmd = parts[1].toLowerCase();
       const pool =
         parts.length === 1 ? Object.keys(commands)
-        : cmd === "cat" ? FILES
+        : cmd === "cat" || cmd === "rm" ? FILES
         : cmd === "cd" ? Object.keys(ROUTES)
         : cmd === "open" ? projects.map((_, i) => String(i + 1))
         : [];
