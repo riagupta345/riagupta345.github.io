@@ -1,15 +1,16 @@
 import { AnimatePresence, motion } from "framer-motion";
 import { useRef, useState } from "react";
+import { useLocation } from "react-router-dom";
 import { experience } from "../data/experience";
 import { Emph, Reveal } from "./ui";
 
 /* Career bar spans (fractional years). Clicking one selects that job. */
-/* lane 1 holds roles that overlap another (the Salesforce internship during the Columbia TA years). */
+/* Lane 1 holds the part-time Columbia TA roles, which overlap the Salesforce internship. */
 const SPANS = [
   { id: "samsung-intern", from: 2018.37, to: 2018.55, lane: 0 },
   { id: "samsung", from: 2019.45, to: 2021.55, lane: 0 },
-  { id: "columbia", from: 2022.1, to: 2022.95, lane: 0 },
-  { id: "salesforce", from: 2022.37, to: 2022.65, lane: 1 },
+  { id: "salesforce", from: 2022.37, to: 2022.65, lane: 0 },
+  { id: "columbia", from: 2022.1, to: 2022.95, lane: 1 },
   { id: "bloomberg", from: 2023.1, to: 2026.97, lane: 0 },
 ];
 const START = 2018, END = 2027;
@@ -26,7 +27,8 @@ export const Logo = ({ src, alt, className = "" }: { src: string; alt: string; c
  * selected job on the right. Arrow keys move between companies.
  */
 export default function ExperienceTabs() {
-  const [active, setActive] = useState(experience[0].id);
+  const initial = (useLocation().state as { job?: string } | null)?.job;
+  const [active, setActive] = useState(experience.some((j) => j.id === initial) ? initial! : experience[0].id);
   const tabs = useRef<(HTMLButtonElement | null)[]>([]);
   const job = experience.find((j) => j.id === active)!;
   const idx = experience.indexOf(job);
@@ -49,13 +51,14 @@ export default function ExperienceTabs() {
             return (
               <button
                 key={s.id}
-                className={`career-span ${active === s.id ? "on" : ""}`}
+                className={`career-span ${s.lane ? "lane1" : ""} ${active === s.id ? "on" : ""}`}
                 style={{ left: `${pct(s.from)}%`, width: `${pct(s.to) - pct(s.from)}%`, top: `${5 + s.lane * 29}px`, ["--c" as string]: j.color }}
                 onClick={() => setActive(s.id)}
                 title={`${j.short} · ${j.dates}`}
                 aria-label={`${j.short}, ${j.dates}`}
               >
-                <span>{j.short}</span>
+                <img src={`/logos/${j.logo}`} alt="" className="span-logo" />
+                {s.to - s.from > 0.6 && <span>{j.short}</span>}
               </button>
             );
           })}

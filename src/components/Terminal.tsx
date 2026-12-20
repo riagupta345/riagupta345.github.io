@@ -171,13 +171,9 @@ const Terminal = forwardRef<TerminalHandle>(function Terminal(_, ref) {
       print(
         <>
           <span className="t-vio">experience/</span> <span className="t-vio">projects/</span>{" "}
-          <span className="t-vio">about/</span> resume.pdf secrets.txt
+          <span className="t-vio">about/</span> resume.pdf
         </>
       ),
-    cat: (f) =>
-      f === "secrets.txt"
-        ? print(<span className="t-acc">🍰 will debug your p90 latency in exchange for a good croissant.</span>)
-        : print(<span className="t-mut">cat: {f || ""}: try 'cat secrets.txt'</span>),
     sudo: (...a) =>
       print(
         a.join(" ").includes("hire") ? (

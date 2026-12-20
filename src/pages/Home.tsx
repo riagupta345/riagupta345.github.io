@@ -5,7 +5,8 @@ import NetworkCanvas from "../components/NetworkCanvas";
 import Terminal, { type TerminalHandle } from "../components/Terminal";
 import { GitHubIcon, LinkedInIcon, MailIcon } from "../components/Icons";
 import Toolbox from "../components/Toolbox";
-import { ContactCard, Emph, Marquee, ProjectCard, Reveal, SectionHead, StatGrid } from "../components/ui";
+import { Logo } from "../components/ExperienceTabs";
+import { ContactCard, Marquee, ProjectCard, Reveal, SectionHead, StatGrid } from "../components/ui";
 import { experience } from "../data/experience";
 import { profile } from "../data/profile";
 import { projects } from "../data/projects";
@@ -22,8 +23,6 @@ const fadeUp = (delay: number) => ({
 export default function Home() {
   const role = useTypewriter(profile.roles);
   const term = useRef<TerminalHandle>(null);
-  const current = experience[0];
-  const featured = projects.filter((p) => p.featured);
 
   // Backtick focuses the terminal
   useEffect(() => {
@@ -94,32 +93,31 @@ export default function Home() {
       </section>
 
       <section className="section">
-        <SectionHead kicker="Right now" title={<>Building risk infrastructure at <span className="grad">Bloomberg</span>.</>} />
-        <div className="now-grid">
-          {current.groups!.map((g, i) => (
-            <Reveal key={g.title} delay={i * 0.08} className="now-card" style={{ ["--c" as string]: current.color }}>
-              <h3>{g.title}</h3>
-              <p>
-                <Emph text={g.bullets[0]} />
-              </p>
+        <SectionHead kicker="Experience" title="Where I've worked." />
+        <div className="xp-list">
+          {experience.map((j, i) => (
+            <Reveal key={j.id} delay={i * 0.05}>
+              <Link to="/experience" state={{ job: j.id }} className="xp-row" style={{ ["--c" as string]: j.color }}>
+                <Logo src={j.logo} alt={j.company} />
+                <span className="xp-row-main">
+                  <span className="xp-row-co">{j.company}</span>
+                  <span className="xp-row-role">{j.role}</span>
+                </span>
+                <span className="xp-row-dates">{j.dates}</span>
+                <span className="xp-row-arrow" aria-hidden="true">→</span>
+              </Link>
             </Reveal>
           ))}
         </div>
-        <Reveal className="center">
-          <Link to="/experience" className="btn btn-ghost">Full experience timeline →</Link>
-        </Reveal>
       </section>
 
       <section className="section">
-        <SectionHead kicker="Selected work" title="Things I've built." />
-        <div className="project-grid two">
-          {featured.map((p, i) => (
+        <SectionHead kicker="Projects" title="Things I've built." />
+        <div className="project-grid">
+          {projects.map((p, i) => (
             <ProjectCard key={p.slug} p={p} index={i} />
           ))}
         </div>
-        <Reveal className="center">
-          <Link to="/projects" className="btn btn-ghost">All {projects.length} projects →</Link>
-        </Reveal>
       </section>
 
       <Marquee words={WORDS} />

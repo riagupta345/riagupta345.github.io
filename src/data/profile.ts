@@ -7,9 +7,8 @@ export const profile: Profile = {
   roles: [
     "backend software engineer",
     "distributed-systems builder",
-    "latency hunter",
-    "builder who loves mentoring & leading teams",
-    "software engineer with an ML background",
+    "builder who mentors & leads",
+    "backend engineer with ML roots",
   ],
   tagline:
     "I build multi-tenant distributed systems, real-time streaming pipelines and low-latency services in C++, Python & Java. Currently delivering risk data to institutional clients at Bloomberg.",
@@ -59,7 +58,7 @@ export const profile: Profile = {
   education: [
     {
       school: "Columbia University",
-      logo: "columbia.png",
+      logo: "columbia.svg",
       degree: "M.S. Computer Science · Machine Learning",
       dates: "Sep 2021 – Dec 2022",
       detail: "GPA 4.09 / 4.00",
@@ -98,7 +97,6 @@ export const profile: Profile = {
   offTheClock: [
     { title: "Food critic (unofficial)", text: "Trying new places and reviewing every bite, honestly and in detail." },
     { title: "Baker", text: "Weekend experiments in the oven, with varying degrees of success." },
-    { title: "Explorer", text: "Discovering new cities, one neighbourhood and one meal at a time." },
-    { title: "Trip planner for friends", text: "Detailed itineraries, plus research to find the cheapest flights and hotels." },
+    { title: "Traveller", text: "Exploring new cities and planning detailed itineraries for friends, down to the best-value flights and hotels." },
   ],
 };

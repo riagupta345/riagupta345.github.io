@@ -3,7 +3,7 @@ import { Logo } from "../components/ExperienceTabs";
 import { ContactCard, Reveal, SectionHead } from "../components/ui";
 import { profile } from "../data/profile";
 
-const OFF_ICONS = ["🍜", "🧁", "🧭", "🗺️"];
+const OFF_ICONS = ["🍜", "🧁", "🧭"];
 
 export default function About() {
   return (
