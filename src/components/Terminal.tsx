@@ -24,6 +24,15 @@ const ROUTES: Record<string, string> = {
 
 const FILES = ["resume.pdf", "fun-fact.txt"];
 
+// Fake metadata for `ls -l`; t orders entries for -t (bigger = newer).
+const LS_LONG = [
+  { name: "about/", mode: "drwxr-xr-x", bytes: 4096, date: "Dec 19 09:12", t: 5 },
+  { name: "experience/", mode: "drwxr-xr-x", bytes: 4096, date: "Dec 19 09:30", t: 6 },
+  { name: "fun-fact.txt", mode: "-rw-r--r--", bytes: 74, date: "Dec 18 23:59", t: 3 },
+  { name: "projects/", mode: "drwxr-xr-x", bytes: 4096, date: "Dec 15  2022", t: 1 },
+  { name: "resume.pdf", mode: "-r--r--r--", bytes: 145408, date: "Dec 19 08:45", t: 4 },
+];
+
 const Terminal = forwardRef<TerminalHandle>(function Terminal(_, ref) {
   const [lines, setLines] = useState<Line[]>([]);
   const [input, setInput] = useState("");
@@ -179,6 +188,26 @@ const Terminal = forwardRef<TerminalHandle>(function Terminal(_, ref) {
       if (dir === "about") return print(<span className="t-mut">about/ is a page, not a folder. try 'cd about'</span>);
       if (dir && FILES.includes(dir)) return print(dir);
       if (dir) return print(<span className="t-mut">ls: {dir}: no such file or directory</span>);
+      const flags = a.filter((x) => x.startsWith("-")).join("");
+      if (flags.includes("l")) {
+        // Long listing: -h human sizes, -t newest first, -r reverse.
+        let rows = LS_LONG.slice();
+        if (flags.includes("t")) rows.sort((x, y) => y.t - x.t);
+        if (flags.includes("r")) rows.reverse();
+        const h = flags.includes("h");
+        const size = (b: number) => (h ? (b >= 1024 ? (b / 1024).toFixed(b >= 10240 ? 0 : 1) + "K" : String(b)) : String(b)).padStart(h ? 5 : 7);
+        return print(
+          <>
+            <div>total {h ? "152K" : "304"}</div>
+            {rows.map((r) => (
+              <div key={r.name}>
+                <span className="t-mut">{r.mode}  1 ria  staff </span>{size(r.bytes)} <span className="t-mut">{r.date}</span>{" "}
+                <span className={r.name.endsWith("/") ? "t-vio" : r.name === "fun-fact.txt" ? "t-pink" : ""}>{r.name}</span>
+              </div>
+            ))}
+          </>
+        );
+      }
       return print(
         <>
           <span className="t-vio">experience/</span> <span className="t-vio">projects/</span>{" "}
