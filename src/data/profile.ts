@@ -6,7 +6,7 @@ export const profile: Profile = {
   headline: "Software Engineer @ Bloomberg",
   roles: [
     "backend software engineer",
-    "distributed-systems builder",
+    "distributed systems builder",
     "latency & scale optimizer",
     "builder who mentors & leads",
     "backend engineer with ML roots",
