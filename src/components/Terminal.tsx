@@ -21,6 +21,8 @@ const ROUTES: Record<string, string> = {
   about: "/about",
 };
 
+const FILES = ["resume.pdf", "fun-fact.txt"];
+
 const Terminal = forwardRef<TerminalHandle>(function Terminal(_, ref) {
   const [lines, setLines] = useState<Line[]>([]);
   const [input, setInput] = useState("");
@@ -72,7 +74,7 @@ const Terminal = forwardRef<TerminalHandle>(function Terminal(_, ref) {
         <>
           <span className="t-acc">Ria Gupta</span>: backend software engineer @ Bloomberg.{"\n"}6 yrs of distributed systems,
           streaming pipelines & low-latency services.{"\n"}MS in Computer Science @ Columbia · ex-Salesforce · ex-Samsung Research.{"\n"}
-          <span className="t-mut">NYC-based, open to the SF Bay Area.</span>
+          <span className="t-mut">NYC-based · open to the Bay Area.</span>
         </>
       ),
     experience: () =>
@@ -283,8 +285,31 @@ const Terminal = forwardRef<TerminalHandle>(function Terminal(_, ref) {
       }
     } else if (e.key === "Tab") {
       e.preventDefault();
-      const m = Object.keys(commands).filter((k) => k.startsWith(input));
-      if (m.length === 1) setInput(m[0]);
+      // Complete the word under the cursor: a command first, then its argument.
+      const parts = input.split(" ");
+      const word = parts[parts.length - 1];
+      const cmd = parts[0].toLowerCase();
+      const pool =
+        parts.length === 1 ? Object.keys(commands)
+        : cmd === "cat" ? FILES
+        : cmd === "cd" ? Object.keys(ROUTES)
+        : cmd === "open" ? projects.map((_, i) => String(i + 1))
+        : [];
+      const m = pool.filter((k) => k.startsWith(word.toLowerCase()));
+      if (!m.length) return;
+      // Fill in as much as all matches share; list them when it's ambiguous.
+      let common = m[0];
+      for (const x of m) while (!x.startsWith(common)) common = common.slice(0, -1);
+      const done = m.length === 1 ? common + (parts.length === 1 ? " " : "") : common;
+      setInput([...parts.slice(0, -1), done].join(" "));
+      if (m.length > 1 && common === word)
+        print(
+          <>
+            <Prompt /> <span className="t-cmd">{input}</span>
+            {"\n"}
+            <span className="t-mut">{m.join("  ")}</span>
+          </>
+        );
     }
   };
 

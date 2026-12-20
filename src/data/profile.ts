@@ -2,7 +2,7 @@ import type { Profile } from "./types";
 
 export const profile: Profile = {
   name: "Ria Gupta",
-  location: "New York · open to the SF Bay Area",
+  location: "NYC-based · open to the Bay Area",
   headline: "Software Engineer @ Bloomberg",
   roles: [
     "backend software engineer",
@@ -12,7 +12,7 @@ export const profile: Profile = {
     "backend engineer with ML roots",
   ],
   tagline:
-    "I build multi-tenant distributed systems, real-time streaming pipelines and low-latency services in C++, Python & Java. Currently delivering risk data to institutional clients at Bloomberg.",
+    "I build multi-tenant distributed systems, real-time streaming pipelines and low-latency services in C++, Python & Java. Currently building risk-reporting systems at Bloomberg.",
   about: [
     "I'm a backend software engineer with 6 years of experience building large-scale systems, from real-time voice platforms serving millions of users at Samsung Research to client-facing risk reporting at Bloomberg.",
     "At Bloomberg I own the Reporting & Bloomberg Query Language risk-data workflows. I re-architected a reporting product onto a new platform, designed multi-tenant isolation for a shared query service, drove capacity optimizations that cut resource usage, and redesigned C++ data retrieval to cut latency by 91–99%.",
@@ -40,8 +40,8 @@ export const profile: Profile = {
       { name: "TypeScript", icon: "typescript.svg" }, { name: "JavaScript", icon: "javascript.svg" }, { name: "SQL", icon: "sql.svg" },
     ],
     "Frameworks & Practices": [
-      { name: "Node.js", icon: "nodejs.svg" }, { name: "Flask", icon: "flask.svg" },
-      { name: "TensorFlow", icon: "tensorflow.svg" }, { name: "REST APIs", icon: "rest.svg" }, { name: "BDD", icon: "bdd.svg" },
+      { name: "Node.js", icon: "nodejs.svg" }, { name: "Flask", icon: "flask.svg" }, { name: "BDD", icon: "bdd.svg" },
+      { name: "TensorFlow", icon: "tensorflow.svg" }, { name: "REST APIs", icon: "rest.svg" },
     ],
     "Streaming & Real-time": [
       { name: "Kafka", icon: "apachekafka.svg" }, { name: "Redis", icon: "redis.svg" }, { name: "Apache Druid", icon: "apachedruid.svg" },

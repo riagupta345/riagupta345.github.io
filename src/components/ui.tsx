@@ -127,10 +127,10 @@ export function ContactCard() {
       <Reveal className="contact-card">
         <span className="kicker">Contact</span>
         <h2>
-          Let's build something <span className="grad">fast</span>.
+          Let's build something <span className="grad">together</span>.
         </h2>
         <p>I'm always happy to talk distributed systems, streaming infra, ML platforms, or a great new restaurant.</p>
-        <p className="contact-loc">Based in New York · open to roles in the San Francisco Bay Area</p>
+        <p className="contact-loc">NYC-based · open to the Bay Area</p>
         <div className="contact-actions">
           {profile.emails.map((e) => (
             <button key={e} className="btn" onClick={() => copy(e)} title="Copy email">

@@ -59,12 +59,11 @@ export default function Home() {
             </motion.p>
             <motion.div className="hero-cta" {...fadeUp(0.32)}>
               <Link to="/experience" className="btn">See my work</Link>
-              <a href="#contact" className="btn btn-ghost">Say hello</a>
-            </motion.div>
-            <motion.div className="socials" {...fadeUp(0.4)}>
+              <span className="socials">
               <a href={profile.links.github} target="_blank" rel="noopener noreferrer" aria-label="GitHub"><GitHubIcon /></a>
               <a href={profile.links.linkedin} target="_blank" rel="noopener noreferrer" aria-label="LinkedIn"><LinkedInIcon /></a>
               <a href={`mailto:${profile.emails[0]}`} aria-label="Email"><MailIcon /></a>
+              </span>
             </motion.div>
           </div>
           <motion.div

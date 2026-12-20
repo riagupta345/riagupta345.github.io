@@ -21,7 +21,7 @@ export default function About() {
             <div className="badges">
               <span className="badge">💼 6+ yrs backend</span>
               <span className="badge">🎓 Columbia MS CS</span>
-              <span className="badge">🗣 EN · HI · FR</span>
+              <span className="badge">🌐 English · Hindi · French</span>
             </div>
           </Reveal>
           <Reveal className="about-text" delay={0.1}>

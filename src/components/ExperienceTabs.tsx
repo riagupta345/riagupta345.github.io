@@ -5,12 +5,13 @@ import { experience } from "../data/experience";
 import { Emph, Reveal } from "./ui";
 
 /* Career bar spans (fractional years). Clicking one selects that job. */
-/* Lane 1 holds the part-time Columbia TA roles, which overlap the Salesforce internship. */
+/* The two Columbia TA terms (spring and fall 2022) sit either side of the Salesforce internship. */
 const SPANS = [
   { id: "samsung-intern", from: 2018.37, to: 2018.55, lane: 0 },
   { id: "samsung", from: 2019.45, to: 2021.55, lane: 0 },
-  { id: "salesforce", from: 2022.37, to: 2022.65, lane: 0 },
-  { id: "columbia", from: 2022.1, to: 2022.95, lane: 1 },
+  { id: "columbia", from: 2022.1, to: 2022.36, lane: 0 },
+  { id: "salesforce", from: 2022.38, to: 2022.64, lane: 0 },
+  { id: "columbia", from: 2022.68, to: 2022.95, lane: 0 },
   { id: "bloomberg", from: 2023.1, to: 2026.97, lane: 0 },
 ];
 const START = 2018, END = 2027;
@@ -46,11 +47,11 @@ export default function ExperienceTabs() {
     <>
       <Reveal className="career-bar">
         <div className="career-track">
-          {SPANS.map((s) => {
+          {SPANS.map((s, k) => {
             const j = experience.find((x) => x.id === s.id)!;
             return (
               <button
-                key={s.id}
+                key={k}
                 className={`career-span ${s.lane ? "lane1" : ""} ${s.to - s.from < 0.4 ? "tiny" : ""} ${active === s.id ? "on" : ""}`}
                 style={{ left: `${pct(s.from)}%`, width: `${pct(s.to) - pct(s.from)}%`, top: `${5 + s.lane * 29}px`, ["--c" as string]: j.color }}
                 onClick={() => setActive(s.id)}
