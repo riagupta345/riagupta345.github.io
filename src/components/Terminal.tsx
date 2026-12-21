@@ -441,6 +441,7 @@ const Terminal = forwardRef<TerminalHandle>(function Terminal(_, ref) {
         ))}
         <div className="term-input-line">
           <Prompt />
+          <span className="term-field">
           <input
             ref={inputRef}
             value={input}
@@ -448,11 +449,19 @@ const Terminal = forwardRef<TerminalHandle>(function Terminal(_, ref) {
             onKeyDown={onKey}
             onFocus={() => setFocused(true)}
             onBlur={() => setFocused(false)}
-            placeholder={focused ? "" : "type a command…"}
             autoComplete="off"
             spellCheck={false}
             aria-label="Terminal input"
           />
+          {/* Unfocused, the native caret is hidden: draw a blinking block cursor instead. */}
+          {!focused && (
+            <span className="term-ghost" aria-hidden="true">
+              <span className="ghost-text">{input}</span>
+              <span className="block-cursor" />
+              {!input && <span className="ghost-hint">type a command…</span>}
+            </span>
+          )}
+          </span>
         </div>
       </div>
       <div className="term-suggest" aria-label="Suggested commands">
