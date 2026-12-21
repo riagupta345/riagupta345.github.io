@@ -49,6 +49,44 @@ export const projects: Project[] = [
     stack: ["PyTorch", "Pruning", "Quantization", "VGG16", "ResNet18", "CIFAR-10"],
   },
   {
+    slug: "medisphere",
+    title: "MediSphere",
+    short: "One place to track your medical history, flag likely conditions and find a nearby specialist.",
+    dates: "Oct – Dec 2021",
+    category: "cloud",
+    art: "medical",
+    featured: true,
+    highlights: [
+      { value: "Streaming", label: "history ingested via Kinesis" },
+      { value: "Real-time", label: "location-based doctor search" },
+    ],
+    bullets: [
+      "Developed a web application that aggregates and tracks users' medical history, streaming records in through AWS Kinesis",
+      "Analyzed medical reports with SageMaker & Rekognition to flag likely upcoming conditions",
+      "Enabled doctor search by specialty and the user's real-time location using ElasticSearch and DynamoDB",
+      "Used AWS Cognito for user authentication",
+    ],
+    stack: ["AWS", "Kinesis", "SageMaker", "Rekognition", "Cognito", "ElasticSearch", "DynamoDB"],
+  },
+  {
+    slug: "mlops-spam-detection",
+    title: "MLOps for Spam Detection in Emails",
+    short: "A SageMaker spam classifier that deploys from one CloudFormation stack and keeps learning.",
+    dates: "Oct – Nov 2021",
+    category: "cloud",
+    art: "spam",
+    highlights: [
+      { value: "1 stack", label: "CloudFormation deploys it all" },
+      { value: "Incremental", label: "retrains on new data" },
+    ],
+    bullets: [
+      "Leveraged AWS SageMaker to automatically predict whether an incoming email is spam",
+      "Deployed every component through a single CloudFormation stack",
+      "Extended the model to learn incrementally from newly available data, so accuracy keeps improving",
+    ],
+    stack: ["AWS", "SageMaker", "CloudFormation", "MLOps"],
+  },
+  {
     slug: "voice-photo-album",
     title: "Voice-Enabled Photo Album",
     short: "Search your photos by voice or text, using AWS Rekognition labels and Lex.",
@@ -104,6 +142,7 @@ export const projects: Project[] = [
     title: "Text-to-Image Synthesis with GANs",
     short: "Generating images from captions, extended from LSTM/GRU baselines to StackGANs.",
     dates: "Sep 2018 – Apr 2019",
+    collaborators: [{ name: "Stuti Pandey" }],
     category: "ml",
     art: "gan",
     repo: `${GH}/text-to-image`,
@@ -112,6 +151,7 @@ export const projects: Project[] = [
       { value: "+1", label: "new input dimension (mismatched text)" },
     ],
     bullets: [
+      "Developed two models (LSTM and GRU) that generate images from textual descriptions, robust even with heavy added noise",
       "Incorporated a new input dimension over the baseline model (real images with mismatched text) to improve image realism",
       "Extended the LSTM/GRU models to StackGANs so the model learns sharper features from low-resolution images",
     ],
@@ -121,17 +161,19 @@ export const projects: Project[] = [
     slug: "image-captioning",
     title: "Image Captioning with CNNs, RNNs & Transfer Learning",
     short: "A CNN encoder and RNN decoder that describe photos in plain English.",
-    dates: "Feb – Mar 2018",
+    dates: "Apr – Aug 2018",
     category: "ml",
     art: "caption",
     repo: `${GH}/image-captioning`,
     highlights: [
-      { value: "Flickr8K", label: "dataset" },
+      { value: "0.61", label: "average BLEU score" },
+      { value: "8,000", label: "Flickr8K images" },
       { value: "CNN → RNN", label: "encoder-decoder" },
     ],
     bullets: [
-      "Used Keras's functional API to combine CNN & RNN models that predict relevant text captions for input images",
-      "Preprocessed the Flickr8K dataset & wrote a custom data generator to avoid RAM bottlenecks",
+      "Used Keras's functional API to combine CNN & RNN models, with transfer learning, that predict relevant text captions for input images",
+      "Cleaned and preprocessed the Flickr8K dataset (8,000 images) and its training captions",
+      "Wrote a custom data generator to avoid RAM bottlenecks; reached an average BLEU score of 0.61",
     ],
     stack: ["Keras", "CNN", "RNN", "Transfer Learning"],
   },
@@ -139,7 +181,10 @@ export const projects: Project[] = [
 
 export const archive: ArchiveRepo[] = [
   { name: "sentiment-analysis", description: "DNN-based sentiment analysis on IMDb reviews", url: `${GH}/sentiment-analysis` },
-  { name: "face-recognition", description: "Face recognition with OpenCV & Haar cascades", url: `${GH}/face-recognition` },
+  { name: "face-recognition", description: "Real-time face recognition from live video: Haar cascades + KNN vs a deep CNN", url: `${GH}/face-recognition` },
   { name: "pokemon-classifier", description: "DNN that classifies Pokémon images", url: `${GH}/pokemon-classifier` },
   { name: "image-segmentation", description: "Colour an image using only K colours (k-means)", url: `${GH}/image-segmentation` },
+  // No public repo: kept after the GitHub ones so the icons line up.
+  { name: "gender-from-voice", description: "MLP that predicts gender from acoustic features of a voice, 98.3% test accuracy" },
+  { name: "emoji-prediction", description: "Stacked LSTM + transfer learning that picks the best emoji for a sentence" },
 ];

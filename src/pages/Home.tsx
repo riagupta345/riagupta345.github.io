@@ -129,7 +129,7 @@ export default function Home() {
 
       <section className="section">
         <SectionHead kicker="Projects" title="Things I've built." to="/projects" more="Projects page" />
-        <ProjectBrowser />
+        <ProjectBrowser featuredOnly />
       </section>
 
       <section className="section">

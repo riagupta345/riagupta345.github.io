@@ -85,9 +85,10 @@ export const profile: Profile = {
   honors: [
     { title: "Ideation Champion", text: "Bixby Platform team, Samsung, for contributions to innovation" },
     { title: "Samsung Best Paper Award nominee", text: "In-house AI platform for ML model hosting & inference" },
-    { title: "Microsoft Codess Travel Grant", text: "One of 45 women selected across India" },
-    { title: "Winner, Microsoft Codess event" },
-    { title: "Gold Medal, Level 3 French Olympiad" },
+    { title: "Microsoft Codess Travel Grant", text: "One of 45 recipients from 1,200+ applicants across India (2017)" },
+    { title: "Winner, Microsoft Codess Product Ideathon", text: "1st place among 45 women from across India, Microsoft IDC Hyderabad (2017)" },
+    { title: "Principal's Gold Medal", text: "Academic excellence, 7 consecutive years, Delhi Public School R.K. Puram" },
+    { title: "Gold Medal, Level 3 French Olympiad", text: "Awarded by the Embassy of France in India (2013)" },
     {
       title: "IEEE publication",
       text: "Evaluation and Customization of Community Detection Algorithms in Large Social Networks",
@@ -95,7 +96,12 @@ export const profile: Profile = {
     },
   ],
 
-  certifications: ["Machine Learning", "Neural Networks and Deep Learning", "Convolutional Neural Networks", "Building RESTful APIs with Flask"],
+  certifications: [
+    "Building RESTful APIs with Flask · LinkedIn, 2022",
+    "Convolutional Neural Networks · Coursera, 2020",
+    "Neural Networks and Deep Learning · Coursera, 2020",
+    "Machine Learning · Coursera, 2019",
+  ],
   languages: [
     { name: "English", level: "Native", pct: 100 },
     { name: "Hindi", level: "Native", pct: 100 },

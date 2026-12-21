@@ -2,7 +2,7 @@ import { motion, type HTMLMotionProps } from "framer-motion";
 import { useRef, type ReactNode, Fragment } from "react";
 import { Link } from "react-router-dom";
 import { profile } from "../data/profile";
-import type { Project, Stat } from "../data/types";
+import { CATEGORY_LABEL, type Project, type Stat } from "../data/types";
 import { copyText, useCountUp } from "../hooks/hooks";
 import { GitHubIcon } from "./Icons";
 import ProjectArt from "./ProjectArt";
@@ -111,6 +111,7 @@ export function ProjectCard({ p, index = 0 }: { p: Project; index?: number }) {
                 <GitHubIcon size={13} />
               </span>
             )}
+            <span className={`p-cat cat-${p.category}`}>{CATEGORY_LABEL[p.category]}</span>
           </span>
           <h3>{p.title}</h3>
           <p className="p-short">{p.short}</p>

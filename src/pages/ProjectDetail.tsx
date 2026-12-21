@@ -6,7 +6,7 @@ import { Reveal } from "../components/ui";
 import { projects } from "../data/projects";
 import NotFound from "./NotFound";
 
-const CAT = { ml: "ML & Vision", nlp: "NLP & IR", cloud: "Cloud & Serverless" } as const;
+import { CATEGORY_LABEL as CAT } from "../data/types";
 
 export default function ProjectDetail() {
   const { slug } = useParams();
@@ -33,9 +33,9 @@ export default function ProjectDetail() {
             <p className="pd-collab">
               Built together with{" "}
               {p.collaborators.map((c, i) => (
-                <span key={c.url}>
+                <span key={c.name}>
                   {i > 0 && ", "}
-                  <a href={c.url} target="_blank" rel="noopener noreferrer">{c.name}</a>
+                  {c.url ? <a href={c.url} target="_blank" rel="noopener noreferrer">{c.name}</a> : c.name}
                 </span>
               ))}
             </p>

@@ -19,12 +19,22 @@ export default function Projects() {
       <div className="archive">
         {archive.map((a, i) => (
           <Reveal key={a.name} delay={i * 0.05}>
-            <a className="archive-item" href={a.url} target="_blank" rel="noopener noreferrer">
-              <GitHubIcon size={16} />
-              <span className="archive-name">{a.name}</span>
-              <span className="archive-desc">{a.description}</span>
-              <span className="archive-arrow">↗</span>
-            </a>
+            {a.url ? (
+              <a className="archive-item" href={a.url} target="_blank" rel="noopener noreferrer">
+                <GitHubIcon size={16} />
+                <span className="archive-name">{a.name}</span>
+                <span className="archive-desc">{a.description}</span>
+                <span className="archive-arrow">↗</span>
+              </a>
+            ) : (
+              /* No public repo: same row, not a link */
+              <div className="archive-item no-link">
+                <span className="archive-dot" aria-hidden="true">◆</span>
+                <span className="archive-name">{a.name}</span>
+                <span className="archive-desc">{a.description}</span>
+                <span />
+              </div>
+            )}
           </Reveal>
         ))}
       </div>

@@ -1,5 +1,6 @@
-export type ArtKind = "prune" | "search" | "photo" | "chat" | "gan" | "caption" | "pathology";
+export type ArtKind = "prune" | "search" | "photo" | "chat" | "gan" | "caption" | "pathology" | "medical" | "spam";
 export type ProjectCategory = "ml" | "nlp" | "cloud";
+export const CATEGORY_LABEL: Record<ProjectCategory, string> = { ml: "ML & Vision", nlp: "NLP & IR", cloud: "Cloud & Serverless" };
 
 export interface Stat {
   value: number;
@@ -33,7 +34,7 @@ export interface Project {
   short: string;
   dates: string;
   context?: string;
-  collaborators?: { name: string; url: string }[];
+  collaborators?: { name: string; url?: string }[];
   category: ProjectCategory;
   art: ArtKind;
   repo?: string;
@@ -46,7 +47,7 @@ export interface Project {
 export interface ArchiveRepo {
   name: string;
   description: string;
-  url: string;
+  url?: string;
 }
 
 export interface Education {

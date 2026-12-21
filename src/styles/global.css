@@ -324,6 +324,9 @@ kbd {
 .filters { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 30px; }
 .project-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 20px; }
 .project-grid.two { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.see-all { margin-top: 22px; text-align: center; }
+.see-all a { font-family: var(--mono); font-size: 0.9rem; color: var(--a3); }
+.see-all a:hover { text-decoration: underline; }
 .project-grid > div { display: flex; }
 .project {
   background: var(--card); border: 1px solid var(--line); border-radius: var(--radius);
@@ -341,6 +344,12 @@ kbd {
 .p-art svg, .pd-art svg { width: 100%; height: 100%; display: block; }
 .p-body { padding: 20px 22px 22px; display: flex; flex-direction: column; gap: 10px; flex: 1; }
 .p-date { font-family: var(--mono); font-size: 0.76rem; color: var(--a2); display: flex; align-items: center; gap: 8px; }
+.p-cat {
+  margin-left: auto; font-family: var(--font); font-size: 0.68rem; font-weight: 500; white-space: nowrap;
+  padding: 2px 8px; border-radius: 999px; border: 1px solid; color: var(--c); border-color: color-mix(in srgb, var(--c) 35%, transparent);
+  background: color-mix(in srgb, var(--c) 9%, transparent);
+}
+.p-cat.cat-ml { --c: var(--a3); } .p-cat.cat-cloud { --c: var(--a1); } .p-cat.cat-nlp { --c: var(--a2); }
 .p-gh { color: var(--muted); display: inline-flex; }
 .p-body h3 { font-size: 1.12rem; line-height: 1.3; letter-spacing: -0.01em; }
 .p-short { color: var(--muted); font-size: 0.92rem; flex: 1; }
@@ -356,6 +365,38 @@ kbd {
 .archive-name { font-family: var(--mono); font-size: 0.86rem; }
 .archive-desc { color: var(--muted); font-size: 0.86rem; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
 .archive-arrow { color: var(--a1); }
+.archive-item.no-link:hover { border-color: var(--line); transform: none; }
+.archive-dot { color: var(--a3); font-size: 0.7rem; width: 16px; text-align: center; }
+
+/* Archive rows without a repo, then the MediSphere and MLOps project art */
+/* MediSphere: packets stream in, monitor scrolls, entries appear + flag, radar finds nearest doctor. */
+.sync { fill: none; stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 2 3; opacity: 0.6; }
+.packet { opacity: 0; animation: packet 1.5s linear infinite both; }
+@keyframes packet { 0% { opacity: 0; transform: none; } 15%, 80% { opacity: 1; } 100% { opacity: 0; transform: translateX(40px); } }
+.monitor-bg { fill: var(--card2); stroke: var(--line); }
+.entry { opacity: 0; animation: entry 4.5s ease-out infinite both; }
+@keyframes entry { 0% { opacity: 0; transform: translateX(-6px); } 10%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.alert { opacity: 0; animation: alert 4.5s ease-out infinite both; transform-box: fill-box; transform-origin: center; }
+@keyframes alert { 0%, 30% { opacity: 0; transform: scale(0.5); } 38% { opacity: 1; transform: scale(1.2); } 44%, 90% { opacity: 1; transform: none; } 100% { opacity: 0; } }
+.map-dot { opacity: 0.35; }
+.map-doc { opacity: 0.55; }
+.radar { stroke: var(--a3); stroke-width: 1.5; opacity: 0; animation: radar 2.2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes radar { 0% { opacity: 0.7; transform: scale(0.1); } 100% { opacity: 0; transform: scale(1.4); } }
+.match-dot { animation: match-dot 2.2s ease-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes match-dot { 0%, 35% { transform: none; } 50% { transform: scale(1.5); } 70%, 100% { transform: none; } }
+.route { stroke: var(--a1); stroke-width: 1.6; stroke-dasharray: 3 3; fill: none; animation: route 2.2s ease-out infinite; }
+@keyframes route { 0%, 40% { opacity: 0; } 55%, 90% { opacity: 0.9; } 100% { opacity: 0; } }
+.mail { opacity: 0; animation: 5.2s ease-in-out infinite both; }
+.mail.to-inbox { animation-name: mail-inbox; }
+.mail.to-spam { animation-name: mail-spam; }
+@keyframes mail-inbox {
+  0% { opacity: 0; transform: none; } 8% { opacity: 1; } 40%, 55% { transform: translate(131px, 0); }
+  85% { opacity: 1; transform: translate(249px, -43px); } 100% { opacity: 0; transform: translate(249px, -43px); }
+}
+@keyframes mail-spam {
+  0% { opacity: 0; transform: none; } 8% { opacity: 1; } 40%, 55% { transform: translate(131px, 0); }
+  85% { opacity: 1; transform: translate(249px, 47px); } 100% { opacity: 0; transform: translate(249px, 47px); }
+}
 
 /* project art */
 .art-a1 { fill: var(--a1); } .art-a2 { fill: var(--a2); } .art-a3 { fill: var(--a3); }
@@ -368,8 +409,16 @@ kbd {
 .art-ink { fill: var(--text); font-family: var(--mono); }
 .art-ink-dark { fill: #111; font-family: var(--mono); }
 .prune-edge { stroke: var(--muted); stroke-width: 1; opacity: 0.45; }
-.prune-edge.cut { animation: cut 4s ease-in-out infinite; }
-@keyframes cut { 0%, 25% { opacity: 0.45; } 45%, 80% { opacity: 0.03; } 100% { opacity: 0.45; } }
+.prune-edge.cut { animation: cut 3s ease-in-out infinite; }
+/* flagged (pink) → pruned (gone) → restored */
+@keyframes cut {
+  0%, 12% { opacity: 0.45; stroke: var(--muted); stroke-width: 1; }
+  20%, 32% { opacity: 0.5; stroke: color-mix(in srgb, var(--a2) 60%, var(--muted)); stroke-width: 1; }
+  44%, 82% { opacity: 0.03; stroke: var(--muted); stroke-width: 1; }
+  100% { opacity: 0.45; stroke: var(--muted); stroke-width: 1; }
+}
+.node-cut { animation: node-cut 3s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+@keyframes node-cut { 0%, 30% { opacity: 1; transform: none; } 44%, 82% { opacity: 0.15; transform: scale(0.45); } 100% { opacity: 1; transform: none; } }
 .node-pulse { animation: npulse 2.4s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
 @keyframes npulse { 50% { transform: scale(1.25); } }
 .float { animation: floaty 5s ease-in-out infinite; }
@@ -623,6 +672,12 @@ kbd {
   *, *::before, *::after { animation-duration: 0.001ms !important; animation-iteration-count: 1 !important; transition-duration: 0.001ms !important; }
   html { scroll-behavior: auto; }
   .heat { opacity: var(--hp); }
+  .entry, .alert { animation: none; opacity: 1; transform: none; }
+  .match-dot { animation: none; }
+  .route { animation: none; opacity: 0.9; }
+  .packet, .radar { animation: none; opacity: 0; }
+  .mail.to-inbox { animation: none; opacity: 1; transform: translate(249px, -43px); }
+  .mail.to-spam { animation: none; opacity: 1; transform: translate(249px, 47px); }
 }
 
 /* ───────────── Career map (About) ───────────── */

@@ -12,17 +12,24 @@ function Prune() {
     const layers = [4, 6, 6, 3], xs = [40, 120, 200, 280];
     const pos = layers.map((n, li) => Array.from({ length: n }, (_, k) => [xs[li], 85 + (k - (n - 1) / 2) * 24]));
     const edges: { a: number[]; b: number[]; cut: boolean; delay: number }[] = [];
+    // Whole filters (hidden-layer nodes) get pruned, taking all their edges with them; plus some extra edges.
+    const prunedNode = (li: number, k: number) => li > 0 && li < layers.length - 1 && (k + li) % 3 === 0;
     for (let l = 0; l < pos.length - 1; l++)
-      for (const a of pos[l]) for (const b of pos[l + 1]) edges.push({ a, b, cut: r() < 0.62, delay: r() * 1.2 });
-    return { edges, nodes: pos.flat() };
+      pos[l].forEach((a, ka) =>
+        pos[l + 1].forEach((b, kb) =>
+          edges.push({ a, b, cut: prunedNode(l, ka) || prunedNode(l + 1, kb) || r() < 0.4, delay: r() * 0.25 }),
+        ),
+      );
+    const nodes = pos.flatMap((col, li) => col.map(([x, y], k) => ({ x, y, cut: prunedNode(li, k) })));
+    return { edges, nodes };
   }, []);
   return (
     <svg viewBox="0 0 320 170">
       {edges.map((e, i) => (
         <line key={i} className={`prune-edge ${e.cut ? "cut" : ""}`} style={d(e.delay)} x1={e.a[0]} y1={e.a[1]} x2={e.b[0]} y2={e.b[1]} />
       ))}
-      {nodes.map(([x, y], i) => (
-        <circle key={i} className={`node-pulse ${ACC[i % 3]}`} style={d(i * 0.13)} cx={x} cy={y} r={6} />
+      {nodes.map(({ x, y, cut }, i) => (
+        <circle key={i} className={`${cut ? "node-cut" : "node-pulse"} ${ACC[i % 3]}`} style={cut ? undefined : d(i * 0.13)} cx={x} cy={y} r={6} />
       ))}
       <text className="art-text" x={300} y={160} fontSize={10} textAnchor="end">params ÷ 52×</text>
     </svg>
@@ -74,20 +81,25 @@ function Photo() {
 }
 
 function Chat() {
-  const bubbles: [number, number, number, string, string, boolean][] = [
-    [30, 22, 150, "", "Sushi in Midtown, 4 ppl?", false],
-    [130, 58, 160, "art-a1", "On it, checking Yelp…", true],
-    [30, 94, 175, "", "SQS → Lambda → DynamoDB", false],
-    [150, 130, 140, "art-a3", "Sent 3 picks to SMS!", true],
+  const bubbles: [number, string, string, boolean][] = [
+    [22, "", "Sushi in Midtown, 4 ppl?", false],
+    [58, "art-a1", "On it, checking Yelp…", true],
+    [94, "", "SQS → Lambda → DynamoDB", false],
+    [130, "art-a3", "Sent 3 picks to SMS!", true],
   ];
+  // Width from the text: the mono font is ~6px per character at 10px, plus 13px padding each side.
+  const width = (t: string) => Math.ceil(t.length * 6) + 28;
   return (
     <svg viewBox="0 0 320 170">
-      {bubbles.map(([x, y, w, cls, txt, right], i) => (
-        <g key={i} className="bubble" style={d(i * 0.6)}>
-          <rect x={x} y={y} width={w} height={26} rx={13} className={right ? cls : "art-card"} />
-          <text x={x + 13} y={y + 17} fontSize={10} className={right ? "art-ink-dark" : "art-text"}>{txt}</text>
-        </g>
-      ))}
+      {bubbles.map(([y, cls, txt, right], i) => {
+        const w = width(txt), x = right ? 300 - w : 20;
+        return (
+          <g key={i} className="bubble" style={d(i * 0.6)}>
+            <rect x={x} y={y} width={w} height={26} rx={13} className={right ? cls : "art-card"} />
+            <text x={x + 13} y={y + 17} fontSize={10} className={right ? "art-ink-dark" : "art-text"}>{txt}</text>
+          </g>
+        );
+      })}
     </svg>
   );
 }
@@ -189,7 +201,94 @@ function Pathology() {
   );
 }
 
+/**
+ * MediSphere: packets stream from the cloud into the phone; a heart monitor sits on screen; history entries
+ * appear and the latest is flagged; on a map, a radar ping from "you" finds the nearest doctor.
+ */
+function Medical() {
+  const entries: [number, number, string][] = [[88, 62, "art-a1"], [112, 48, "art-a3"], [136, 56, "art-a2"]];
+  // One heartbeat, repeated so the strip can scroll seamlessly (period 40px).
+  const beat = (x: number) => `M${x} 58 h10 l3 -5 3 5 h4 l3 -16 4 26 3 -10 h10`;
+  const strip = Array.from({ length: 6 }, (_, i) => beat(108 + i * 40)).join(" ");
+  // Map of nearby clinics: a dot grid; "you" at (262,88); nearest doctor lights up when the ping reaches it.
+  const { dots } = useMemo(() => {
+    const r = rng(11);
+    const dots: { x: number; y: number; doc: boolean }[] = [];
+    for (let row = 0; row < 7; row++)
+      for (let col = 0; col < 6; col++) {
+        const x = 232 + col * 13 + (row % 2) * 6, y = 44 + row * 13;
+        // Other clinics stay farther away than the match (~32px), so the highlighted one really is the nearest.
+        dots.push({ x, y, doc: r() < 0.22 && Math.hypot(x - 262, y - 88) > 42 });
+      }
+    return { dots };
+  }, []);
+  return (
+    <svg viewBox="0 0 320 170">
+      {/* cloud + data packets streaming into the phone */}
+      <path d="M16 72 a12 12 0 0 1 5 -23 a17 17 0 0 1 31 -5 a12 12 0 0 1 17 11 a10 10 0 0 1 -2 17z" className="art-card" strokeWidth={1.4} />
+      <path d="M68 66 H110" className="sync" />
+      {[0, 0.5, 1].map((t, i) => (
+        <circle key={i} cx={70} cy={66} r={3} className={`packet ${ACC[i]}`} style={d(t)} />
+      ))}
+
+      {/* phone: header, live heart-monitor strip, health timeline, flagged entry */}
+      <rect x={110} y={14} width={104} height={170} rx={16} className="art-card" strokeWidth={1.5} />
+      <path d="M120 27 h4 v-4 h4 v4 h4 v4 h-4 v4 h-4 v-4 h-4z" className="art-a2" />
+      <rect x={140} y={25} width={40} height={6} rx={3} className="art-muted" />
+      <rect x={118} y={40} width={88} height={30} rx={6} className="monitor-bg" />
+      <clipPath id="ecg-clip"><rect x={118} y={40} width={88} height={30} rx={6} /></clipPath>
+      <g clipPath="url(#ecg-clip)">
+        <path d={strip} fill="none" className="s-a1" strokeWidth={1.6} strokeLinejoin="round" strokeLinecap="round" />
+      </g>
+      <path d="M126 84 v52" className="art-line" strokeWidth={1.2} opacity={0.3} />
+      {entries.map(([y, w, c], i) => (
+        <g key={y} className="entry" style={d(i * 0.45)}>
+          <circle cx={126} cy={y} r={4.5} className={c} />
+          <rect x={137} y={y - 3.5} width={w} height={7} rx={3.5} className={i === 2 ? "art-a2" : "art-muted"} />
+        </g>
+      ))}
+      <g className="alert">
+        <path d="M198 129 l8 14 h-16z" className="art-a2" />
+        <path d="M198 134 v4 M198 140.5 v0.5" stroke="#fff" strokeWidth={1.6} strokeLinecap="round" />
+      </g>
+
+      {/* nearby-doctor map: radar ping from "you" finds the closest clinic */}
+      {dots.map((p, i) => (
+        <circle key={i} cx={p.x} cy={p.y} r={p.doc ? 3 : 1.8} className={p.doc ? "art-a1 map-doc" : "art-muted-fill map-dot"} />
+      ))}
+      <circle cx={262} cy={88} r={30} className="radar" fill="none" />
+      <circle cx={262} cy={88} r={4} className="art-a3" />
+      <circle cx={288} cy={70} r={3.5} className="art-a1 match-dot" />
+      <path d="M262 88 L288 70" className="route" />
+    </svg>
+  );
+}
+
+/** Emails flow through a model and get sorted into inbox / spam. */
+function Spam() {
+  const mails: [number, boolean][] = [[0, false], [1.3, true], [2.6, false], [3.9, true]];
+  return (
+    <svg viewBox="0 0 320 170">
+      <rect x={128} y={56} width={64} height={48} rx={10} fill="none" className="s-a3" strokeWidth={2} />
+      <text className="art-text" x={160} y={84} fontSize={10} textAnchor="middle">model</text>
+      <text className="art-text" x={160} y={124} fontSize={8} textAnchor="middle">↻ retrain</text>
+      <rect x={250} y={22} width={56} height={30} rx={6} className="art-card" />
+      <text className="art-text" x={278} y={41} fontSize={9} textAnchor="middle">inbox</text>
+      <rect x={250} y={112} width={56} height={30} rx={6} className="art-card" />
+      <text className="art-text" x={278} y={131} fontSize={9} textAnchor="middle">spam</text>
+      {mails.map(([delay, spam], i) => (
+        <g key={i} className={`mail ${spam ? "to-spam" : "to-inbox"}`} style={d(delay)}>
+          <rect x={14} y={70} width={30} height={20} rx={3} className={spam ? "art-a2" : "art-a1"} />
+          <path d="M14 70 l15 11 15 -11" fill="none" stroke="#fff" strokeWidth={1.4} />
+        </g>
+      ))}
+    </svg>
+  );
+}
+
 const MAP: Record<ArtKind, () => JSX.Element> = {
+  medical: Medical,
+  spam: Spam,
   prune: Prune,
   search: Search,
   photo: Photo,
